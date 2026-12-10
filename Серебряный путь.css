@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.10 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.11 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -793,6 +793,75 @@
   .l-page .menubar button:hover { color: var(--fs-link-hover) !important; }
   .l-page .menubar button.is-disabled,
   .l-page .menubar button:disabled { color: var(--fs-muted) !important; opacity: 0.6; }
+  /* «Код» и «Предпросмотр»: включённая кнопка у сайта ярко-синяя, надпись на ней не читалась.
+     Теперь — светлая плашка с нефритовой надписью, как выбранный фильтр */
+  .l-page .menubar button.is-active {
+    background: var(--fs-grad-raised) !important;
+    color: var(--fs-wood-deep) !important;
+    border-radius: var(--fs-r);
+    box-shadow: inset 0 0 0 1px var(--fs-border);
+  }
+  .l-page .menubar button.is-active span { color: inherit !important; }
+  .l-page .menubar .menu_group-controls { padding-right: 4px; }   /* плашка не липнет к краю панели */
+  /* Поле в режиме «Код»: тянулось вбок за край страницы, а фокус рисовал рамку только вокруг поля,
+     без панели. Теперь тянется только вниз, а при фокусе темнеет рамка всего редактора */
+  .l-page .b-shiki_editor-v2 .editor-container textarea {
+    resize: vertical !important;
+    max-width: 100% !important;
+  }
+  .l-page .b-shiki_editor-v2 .editor-container :is(.ProseMirror, textarea):focus { outline: none !important; }
+  .l-page .b-shiki_editor-v2 :focus-within > .menubar,
+  .l-page .b-shiki_editor-v2 :focus-within > .menubar + .editor-container :is(.ProseMirror, textarea, .preview) {
+    border-color: var(--fs-water) !important;
+  }
+  .l-page .b-shiki_editor-v2 :focus-within > .menubar { border-bottom-color: var(--fs-border-soft) !important; }
+  /* Предпросмотр: у сайта без фона и рамки — текст висел прямо на странице. Теперь он в том же поле */
+  .l-page .b-shiki_editor-v2 .menubar + .editor-container > .preview {
+    box-sizing: border-box;
+    padding: 4px 7px !important;
+    background: var(--fs-deep) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-top: 0 !important;
+    border-radius: 0 0 var(--fs-r) var(--fs-r) !important;
+  }
+
+  /* Выпадающий список у select (например, «Сортировка»): у браузера он квадратный, системный,
+     и его не видно даже на скриншоте. Где браузер это умеет (Chrome и Brave 135+), список
+     рисуется как остальные выпадашки стиля */
+  @supports selector(::picker(select)) {
+    .l-page select,
+    .l-page select::picker(select) { appearance: base-select; }
+    .l-page select::picker(select) {
+      margin-top: 4px;
+      padding: 4px 0;
+      background: var(--fs-raised);
+      border: 1px solid var(--fs-border);
+      border-radius: var(--fs-r);
+      box-shadow: var(--fs-shadow);
+    }
+    .l-page select option {
+      padding: 7px 12px;
+      background: transparent;
+      color: var(--fs-text);
+    }
+    .l-page select option + option { border-top: 1px solid var(--fs-border-soft); }
+    .l-page select option:hover,
+    .l-page select option:focus-visible { background: var(--fs-surface); color: var(--fs-link-hover); outline: none; }
+    .l-page select option:checked { color: var(--fs-wood-deep); font-weight: 700; }
+    .l-page select option::checkmark { display: none; }
+    /* Стрелка — такой же маленький треугольник, как у соседнего списка «Тип» */
+    .l-page select::picker-icon {
+      content: "";
+      width: 0;
+      height: 0;
+      margin-right: 4px;
+      align-self: center;
+      border-left: 3.5px solid transparent;
+      border-right: 3.5px solid transparent;
+      border-top: 4px solid var(--fs-hint);
+      transition: none;
+    }
+  }
 
   /* Редактор CSS */
   .CodeMirror {
@@ -876,8 +945,13 @@
      Где браузер умеет привязку к якорю (Chrome, Brave, Edge), раскрытый список выводится
      поверх обрезки прямо под кнопкой — и тень ему можно вернуть. В остальных — как выше */
   @supports (anchor-name: --a) {
-    .b-db_entry-variant-list_item .b-add_to_list.expanded .trigger { anchor-name: --fs-status; }
-    .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list.expanded .expanded-options {
+    /* Список парит над соседями всегда, а не только пока раскрыт: сайт снимает .expanded
+       в начале сворачивания, и на эти 0.3 с список возвращался в поток — тайтл ниже
+       отпрыгивал на высоту списка и уползал обратно. Свёрнутый список — высотой 0, места не занимает.
+       anchor-scope: у каждого списка свой якорь, а не последний на странице */
+    .b-db_entry-variant-list_item .b-add_to_list { anchor-scope: --fs-status; }
+    .b-db_entry-variant-list_item .b-add_to_list .trigger { anchor-name: --fs-status; }
+    .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .expanded-options {
       position: absolute !important;
       position-anchor: --fs-status;
       top: anchor(bottom);
@@ -1266,6 +1340,60 @@
     color: var(--fs-dark-text) !important;
   }
   .b-feedback .marker-text:hover { background: #303844 !important; color: var(--fs-dark-hover) !important; }
+  /* При наведении сайт поднимал ярлык над алой полоской: полоска пропадала, и казалось,
+     что ярлык дёргается. Полоска теперь всегда поверх, а наведение проходит сквозь неё */
+  .b-feedback > .hover-activator {
+    z-index: 1002 !important;
+    pointer-events: none;
+  }
+
+  /* Свёрнутый раздел («Уже должно было выйти» в календаре): вместо белой полосы с «...» — плашка стиля */
+  .l-page .block > .collapsed {
+    background: var(--fs-grad-surface) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-radius: var(--fs-r) !important;
+    color: var(--fs-hint) !important;
+  }
+  .l-page .block > .collapsed:hover {
+    background: var(--fs-grad-raised) !important;
+    color: var(--fs-link-hover) !important;
+  }
+
+  /* ФРАНШИЗА: у страницы нет светлого листа, заголовок и граф лежат прямо на ночном фоне.
+     Поэтому заголовок — светлый, как в шапке; граф — в тонкой ночной рамке */
+  body.p-db_entries-franchise > .head h1 { color: var(--fs-dark-text) !important; }
+  body.p-db_entries-franchise > .head a { color: var(--fs-dark-link) !important; }
+  body.p-db_entries-franchise > .head a:hover { color: var(--fs-dark-hover) !important; }
+  body.p-db_entries-franchise > .head :is(.b-separator, .b-breadcrumbs) { color: var(--fs-dark-hint) !important; }
+  body.p-db_entries-franchise .graph svg {
+    background: rgba(16, 20, 26, 0.45);
+    border: 1px solid var(--fs-dark-border) !important;
+    border-radius: var(--fs-radius);
+  }
+  /* Связи: продолжения — нефритом, остальное — приглушённым серебром (у сайта продолжения
+     были тёмно-серыми и терялись на ночи) */
+  body.p-db_entries-franchise .graph .link { stroke: rgba(195, 202, 210, 0.4) !important; }
+  body.p-db_entries-franchise .graph .link:is(.sequel, .prequel) { stroke: var(--fs-dark-link) !important; }
+  body.p-db_entries-franchise .graph marker polyline {
+    fill: var(--fs-dark-link) !important;
+    stroke: var(--fs-dark-link) !important;
+  }
+  body.p-db_entries-franchise .graph .border_inner { stroke: var(--fs-dark-border) !important; }
+  /* Карточка тайтла по клику — светлая, как остальные окна */
+  .sticky-tooltip {
+    background: var(--fs-grad-tooltip) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-radius: var(--fs-radius) !important;
+    box-shadow: var(--fs-shadow) !important;
+    color: var(--fs-text) !important;
+  }
+  .sticky-tooltip > .close {
+    background: var(--fs-surface) !important;
+    color: var(--fs-text-2) !important;
+    border-radius: 50%;
+  }
+  .sticky-tooltip img { border-radius: var(--fs-r); }
+  .sticky-tooltip .line .key { color: var(--fs-hint) !important; }
 
   .l-footer { color: var(--fs-hint); }
 
@@ -1676,44 +1804,38 @@
   }
 
   /* Иконки справа от постера (комментарий, отзыв, рецензия, избранное, правка): у сайта голые значки 30px
-     посередине колонки 141px — далеко от постера. Теперь кнопки-плашки 42px, прижаты к постеру */
+     посередине колонки 141px — далеко от постера. Теперь это те же значки без плашек, в столбик у края
+     постера, ровно по его высоте: первый — вровень с верхом постера, последний — с низом */
   .l-page .c-actions .b-subposter-actions {
+    box-sizing: border-box;
     flex-direction: column !important;
     align-items: flex-start !important;
-    justify-content: flex-start !important;
-    gap: 8px;
-    height: auto !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    padding: 0 !important;
   }
   .l-page .b-subposter-actions .b-subposter-action {
     box-sizing: border-box;
     display: flex !important;
     align-items: center;
-    justify-content: center;
-    width: 42px !important;
-    height: 42px !important;
+    justify-content: flex-start;
+    width: 36px !important;
+    height: 36px !important;
     margin: 0 !important;
-    padding: 0 !important;
-    background: var(--fs-grad-surface) !important;
-    border: 1px solid var(--fs-border) !important;
-    border-radius: var(--fs-r) !important;
+    padding: 0 0 0 4px !important;
+    background: none !important;
+    border: 0 !important;
     color: var(--fs-text-2) !important;
   }
   .l-page .b-subposter-actions .b-subposter-action::before {
     margin: 0 !important;
     color: inherit !important;
-    font-size: 17px !important;
+    font-size: 19px !important;
     line-height: 1 !important;
   }
-  .l-page .b-subposter-actions .b-subposter-action:active {
-    background: var(--fs-grad-raised) !important;
-    color: var(--fs-link-hover) !important;
-  }
-  /* Уже в избранном — янтарная плашка */
-  .l-page .b-subposter-actions .b-subposter-action.fav-remove {
-    background: #f1e3cc !important;
-    border-color: #d9be8f !important;
-    color: var(--fs-earth) !important;
-  }
+  .l-page .b-subposter-actions .b-subposter-action:active { color: var(--fs-link-hover) !important; }
+  /* Уже в избранном — янтарная звезда */
+  .l-page .b-subposter-actions .b-subposter-action.fav-remove { color: var(--fs-earth) !important; }
 
   /* Кнопка ≡ в шапке: подсветка не обрезается краем экрана */
   .l-top_menu-v2 > .menu-icon.trigger { margin-left: 4px !important; }
