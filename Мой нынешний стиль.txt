@@ -1,0 +1,38 @@
+/* AUTO=body_background */ body { background: url(/assets/background/cartographer.png) repeat; }
+/* Основной файл */
+@import url(https://shiki-theme.web.app/import/main.css);
+/* Стили обложки профиля */
+@import url(https://shiki-theme.web.app/import/profile-cover.css);
+/* Шрифт Roboto */
+@import url(https://shiki-theme.web.app/import/font-roboto.css);
+/* Материальные поля ввода */
+@import url(https://shiki-theme.web.app/import/md-textfields.css);
+/* Изменения профиля v1.0 */
+@import url(https://shiki-theme.web.app/import/profile-update.1.css);
+/* Изменения профиля v1.1 */
+@import url(https://shiki-theme.web.app/import/profile-update.1.1.css);
+/* Тема «Палитра Shikimori» */
+@import url(https://shiki-theme.web.app/import/theme-default.css);
+
+/* Настройки переменных темы */
+@media{:root {
+  /* Обложка профиля */
+  --user-cover: url(https://img1.akspic.ru/image/147126-pion-rozovyj-poster-cvetkovoe_rastenie-cvetochnyj_dizajn-2880x1800.jpg);
+  /* Фон сайта */
+  --user-background: url(https://wallpapermemory.com/uploads/409/blossom-background-hd-2560x1440-332730.jpg);
+}}
+
+/* Моя обложка в профиле */
+.p-profiles .profile-head[data-user-id="9266"]::before {
+  display: block; /* Отображение обложки */
+  background-position: center 50%;
+}
+
+/* Замена обычных спойлеров большими блоками на всю ширину области */
+@import url(https://css-club.web.app/css/td_spoiler.min.css);
+/* Модуль для постеров */
+@import url(https://css-club.web.app/css/rate_module.min.css);
+/* Фиксированный размер обложек */
+@import url(https://css-club.web.app/css/fixed_cover.min.css);
+/*Отображение истории в мобильной версии*/
+@import url(https://gist.githubusercontent.com/grin3671/d994b47c010aabfd06cba7b9b1edcf03/raw/mobileHistory.css);

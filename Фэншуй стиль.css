@@ -1,0 +1,326 @@
+/* ==========================================================
+   «Фэншуй» — тёплый гармоничный стиль для Шикимори
+   Версия 1.0 · основа: shiki-theme (grin3671)
+   Описание и настройки — в файле «Фэншуй — описание.md»
+   ========================================================== */
+
+/* AUTO=body_background */ body { background: url(/assets/background/cartographer.png) repeat; }
+
+/* ---------- Основа: shiki-theme (как и раньше) ---------- */
+@import url(https://shiki-theme.web.app/import/main.css);
+@import url(https://shiki-theme.web.app/import/profile-cover.css);
+@import url(https://shiki-theme.web.app/import/font-roboto.css);
+@import url(https://shiki-theme.web.app/import/md-textfields.css);
+@import url(https://shiki-theme.web.app/import/profile-update.1.css);
+@import url(https://shiki-theme.web.app/import/profile-update.1.1.css);
+/* theme-default.css больше не нужен: палитру задаёт этот стиль */
+
+/* ---------- Твои модули (как и раньше) ---------- */
+@import url(https://css-club.web.app/css/td_spoiler.min.css);
+@import url(https://css-club.web.app/css/rate_module.min.css);
+@import url(https://css-club.web.app/css/fixed_cover.min.css);
+@import url(https://gist.githubusercontent.com/grin3671/d994b47c010aabfd06cba7b9b1edcf03/raw/mobileHistory.css);
+
+/* ---------- Шрифт заголовков: Lora (мягкие засечки, кириллица) ---------- */
+@import url(https://fonts.googleapis.com/css2?family=Lora:wght@500;600&display=swap);
+
+
+/* ==========================================================
+   1. ПАЛИТРА «ПЯТЬ СТИХИЙ»
+   Земля — основа (кремовый, песочный): устойчивость, уют
+   Дерево — главный цвет (нефрит, шалфей): рост, спокойствие
+   Огонь — акцент (терракота): энергия, но понемногу
+   Вода — ссылки и «запланировано» (глубокий сине-зелёный)
+   Металл — светлые поверхности, «отложено»
+   ========================================================== */
+@media { :root {
+  /* --- Твои картинки --- */
+  /* Обложка профиля: «Рассвет над холмами», нарисован одними градиентами
+     (солнце — Огонь, холмы — Дерево, небо — Земля). Никогда не «сломается».
+     Своя картинка: замени весь блок на  --user-cover: url(ССЫЛКА);
+     (старые ссылки на пион и сакуру больше не открываются — сайты блокируют) */
+  --user-cover:
+    radial-gradient(ellipse 40% 34% at 14% 104%, #46725a 0 99%, transparent 100%),
+    radial-gradient(ellipse 48% 40% at 88% 106%, #4f7d62 0 99%, transparent 100%),
+    radial-gradient(ellipse 62% 46% at 52% 116%, #6f9a7a 0 99%, transparent 100%),
+    radial-gradient(ellipse 38% 52% at 30% 104%, #9dbb9b 0 99%, transparent 100%),
+    radial-gradient(ellipse 46% 60% at 74% 102%, #bccfb4 0 99%, transparent 100%),
+    radial-gradient(ellipse 60% 66% at 48% 104%, #d7dcc4 0 99%, transparent 100%),
+    radial-gradient(circle at 64% 40%, #fff1d6 0 54px, rgba(252, 226, 182, 0.6) 58px, rgba(252, 226, 182, 0) 190px),
+    linear-gradient(180deg, #e7c3a0 0%, #f0d6b8 40%, #f6e6d0 70%);
+  /* Фон сайта: мягкий «тёплый сад» без картинки.
+     Своя картинка: замени блок на  --user-background: url(ССЫЛКА); */
+  --user-background:
+    radial-gradient(1100px circle at 12% 0%, rgba(222, 178, 128, 0.38), transparent 62%),
+    radial-gradient(1000px circle at 92% 100%, rgba(122, 162, 128, 0.32), transparent 60%),
+    linear-gradient(165deg, #f0e6d6, #e5d6bf);
+
+  /* --- Стихии (для декора) --- */
+  --fs-wood:  #6f9a5b;
+  --fs-fire:  #c4553e;
+  --fs-earth: #d4a24a;
+  --fs-metal: #e9e1d3;
+  --fs-water: #4f7f99;
+  --fs-radius: 12px;
+  --fs-shadow: 0 10px 36px -14px rgba(84, 58, 32, 0.32);
+  --fs-shadow-soft: 0 4px 14px -6px rgba(84, 58, 32, 0.22);
+
+  /* --- Тексты: тёплая тушь вместо чёрного --- */
+  --color-text-primary: #3b3128;
+  --color-text-secondary: #5e5246;
+  --color-text-hint: #7f705f;
+  --color-text-disabled: #a6988a;
+  --color-overlay-text-hovered: rgba(59, 49, 40, 0.04);
+  --color-overlay-text-selected: rgba(59, 49, 40, 0.08);
+  --color-overlay-text-pressed: rgba(59, 49, 40, 0.12);
+
+  /* --- Ссылки: Вода → при наведении Огонь --- */
+  --color-link: #2f6b5e;
+  --color-link-hover: #b5532f;
+  --color-link-active: #8f3a1f;
+  --link-color: #2f6b5e;
+  --link-hover-color: #b5532f;
+  --link-active-color: #8f3a1f;
+
+  /* --- Основной цвет: Дерево (нефрит) --- */
+  --color-primary: #4f7d62;
+  --color-text-on-primary: #f7f3ea;
+  --color-primary-reduced: #8fb09c;
+  --color-primary-hovered: #5a876c;
+  --color-primary-pressed: #46725a;
+  --color-overlay-primary-hovered: rgba(79, 125, 98, 0.08);
+  --color-overlay-primary-selected: rgba(79, 125, 98, 0.12);
+  --color-overlay-primary-pressed: rgba(79, 125, 98, 0.16);
+
+  /* --- Акцент: Огонь (терракота) --- */
+  --color-accent: #c8794a;
+  --color-text-on-accent: #2b1a10;
+  --color-accent-reduced: #dba383;
+  --color-accent-fade: #ecd3c1;
+  --color-overlay-accent-hovered: rgba(200, 121, 74, 0.08);
+  --color-overlay-accent-selected: rgba(200, 121, 74, 0.12);
+  --color-overlay-accent-pressed: rgba(200, 121, 74, 0.16);
+
+  /* --- Фоны: Земля и Металл (рисовая бумага, песок) --- */
+  --color-background: #fbf7ef;
+  --color-background-translucent: rgba(251, 247, 239, 0.92);
+  --color-background-dialog: #fffdf8;
+  --color-surface: #f3ecdf;
+  --color-surface-hover: #ebe2d1;
+  --color-surface-active: #e2d6c0;
+  --color-border: #e4d9c6;
+
+  /* --- Верхнее меню: тёмный орех / чай --- */
+  --color-menu-background: #3d3229;
+  --color-menu-background-fade: rgba(61, 50, 41, 0.5);
+  --color-menu-text-primary: #f1e8da;
+  --color-menu-text-disabled: #a3937f;
+  --color-menu-icon: #e0d3bf;
+  --color-menu-search: #54473b;
+  --color-menu-search-fade: rgba(241, 232, 218, 0.12);
+  --color-menu-background-hover: #4a3e33;
+  --color-menu-background-active: #54473b;
+
+  /* --- Подсказки --- */
+  --color-tooltip: #3d3229;
+  --color-on-tooltip: #f6efe3;
+
+  /* --- Состояния: тоже по стихиям --- */
+  --color-info: #4f7f99;      /* Вода */
+  --color-success: #6f9a5b;   /* Дерево */
+  --color-warning: #d4a24a;   /* Земля */
+  --color-danger: #c4553e;    /* Огонь */
+  --color-positive: #6f9a5b;
+  --color-neutral: #4f7f99;
+  --color-negative: #c4553e;
+  --color-offtop: #d99a86;
+
+  /* --- Кнопки списков --- */
+  --color-planned: #dde8ec;     /* Вода — замысел */
+  --color-watching: #e0ecd9;    /* Дерево — рост */
+  --color-rewatching: #e6efd8;  /* молодое Дерево */
+  --color-completed: #f3e6c4;   /* Земля/золото — завершённость */
+  --color-onhold: #ebe5da;      /* Металл — пауза */
+  --color-dropped: #f4dbd2;     /* Огонь — отпущено */
+
+  /* --- Форма: без острых углов («ша-ци») --- */
+  --border-rounded: 10px;
+}}
+
+
+/* ==========================================================
+   2. ОБЩЕЕ: мягкость, воздух, плавность
+   ========================================================== */
+@media {
+  html {
+    scrollbar-color: #c9b79e transparent;
+  }
+
+  ::selection {
+    background: rgba(200, 121, 74, 0.26);
+    color: inherit;
+  }
+
+  /* Плавное «течение ци»: мягкие переходы у ссылок и кнопок */
+  a,
+  .b-link,
+  .b-js-link,
+  .b-link_button,
+  .subheadline > a,
+  .headline > a,
+  .midheadline > a {
+    transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Видимый, но спокойный фокус с клавиатуры */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-primary-reduced);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Заголовки блоков — шрифт Lora */
+  .headline,
+  .midheadline,
+  .subheadline,
+  .p-profiles .profile-head .c-brief header h1,
+  header.head h1,
+  header.head h2 {
+    font-family: "Lora", Georgia, "Times New Roman", serif;
+    letter-spacing: 0.01em;
+  }
+
+  /* Тонкая «нить» под заголовками блоков: Дерево → Земля → прозрачность */
+  .subheadline {
+    position: relative;
+  }
+  .subheadline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--fs-wood), var(--fs-earth) 45%, transparent);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  /* Цитаты и спойлеры — мягкая плашка с нефритовой линией */
+  .b-quote,
+  .b-quote-v2 {
+    border-left: 3px solid var(--color-primary-reduced) !important;
+    border-radius: var(--border-rounded);
+  }
+  .b-spoiler_block > div {
+    border-left-color: var(--color-accent-reduced) !important;
+  }
+
+  /* Постеры, картинки, обложки — скруглённые */
+  .b-catalog_entry .image-cutter,
+  .b-catalog_entry .image-decor,
+  .b-db_entry .c-poster img,
+  .b-image img,
+  .b-achievement .c-image img,
+  .b-badge img {
+    border-radius: 10px;
+  }
+
+  /* Аватары — круг (Металл: целостность, завершённость) */
+  .b-comment > .inner header img,
+  .b-message > .inner header img,
+  .b-topic > .inner header img,
+  .b-user16 img,
+  .l-top_menu-v2 .menu-dropdown.profile img,
+  .p-profiles .c-friends img,
+  .p-profiles .profile-content .avatar img {
+    border-radius: 50%;
+  }
+
+  /* Столбчатые графики — оттенки Дерева */
+  .bar.simple .bar.s0 { background: #4f7d62; }
+  .bar.simple .bar.s1 { background: #6f9a5b; }
+  .bar.simple .bar.s2 { background: #95b583; }
+  .bar.simple .bar.s3 { background: #bcd0ab; }
+  .bar.simple .bar:hover { filter: brightness(1.08); }
+
+  /* Счётчик новых комментариев — нефрит вместо яркого синего */
+  .b-comments-notifier {
+    background-color: var(--color-primary) !important;
+    color: var(--color-text-on-primary) !important;
+    border-radius: 8px;
+  }
+
+  /* Звёзды рейтинга — Земля/золото, при наведении Огонь */
+  .b-rate .stars.score { color: #c9933a; }
+  .b-rate .stars.hover { color: var(--fs-fire); }
+
+  /* Для тех, кто отключил анимации в системе */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+
+/* ==========================================================
+   3. РАСКЛАДКА (только большие экраны)
+   ========================================================== */
+@media (min-width: 1024px) {
+  /* Центральная область — «комната» с мягкой тенью и скруглением */
+  .l-page {
+    border-radius: 0 0 18px 18px;
+    box-shadow: var(--fs-shadow);
+    margin-bottom: 32px;
+  }
+
+  /* Нить пяти стихий под верхним меню (по кругу порождения) */
+  body:not(#profiles_show) .l-top_menu-v2 {
+    background-image: linear-gradient(90deg,
+      var(--fs-wood), var(--fs-fire), var(--fs-earth), var(--fs-metal), var(--fs-water));
+    background-size: 100% 3px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+  }
+
+  /* Карточки в каталоге: лёгкий подъём при наведении */
+  .b-catalog_entry .cover {
+    transition: transform 0.3s ease;
+  }
+  .b-catalog_entry .cover:hover {
+    transform: translateY(-3px);
+  }
+  .b-catalog_entry .cover:hover .image-cutter {
+    box-shadow: var(--fs-shadow-soft);
+  }
+
+  /* Кнопки-ссылки — мягче */
+  .b-link_button {
+    border-radius: var(--border-rounded);
+  }
+}
+
+
+/* ==========================================================
+   4. ПРОФИЛЬ
+   ========================================================== */
+@media {
+  /* Моя обложка в профиле (ID 9266) */
+  .p-profiles .profile-head[data-user-id="9266"]::before {
+    display: block;
+    background-position: center 50%;
+  }
+
+  /* Аватар в профиле — круглый, с тёплой «аурой» */
+  .p-profiles .profile-head .c-brief .avatar img {
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--color-background), 0 6px 20px -6px rgba(84, 58, 32, 0.45);
+  }
+}
