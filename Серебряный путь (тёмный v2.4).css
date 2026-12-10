@@ -1,0 +1,1315 @@
+/* ================================================================
+   «Тёплый привал» — тёмный стиль для Шикимори, написан с нуля
+   Версия 2.4 · палитра по постеру «Противостояния святого» (Xian Ni):
+   снежный горный перевал, серебро и индиго, алые ленты, янтарь и нефрит,
+   а посреди холода — тёплый костёр привала.
+   Описание — «Тёплый привал — описание.md»
+   ================================================================ */
+
+/* Единый шрифт: Nunito — мягкий, округлый, хорошо читается, есть кириллица */
+@import url(https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap);
+
+
+/* ================================================================
+   0. НАСТРОЙКИ — меняй здесь
+   ================================================================ */
+@media { :root {
+  /* --- Пять стихий (цвета постера) --- */
+  --fs-metal: #dfe4ea;      /* Металл — серебро волос и снега: главный тон */
+  --fs-water: #7f9cb8;      /* Вода — индиго и стальная дымка */
+  --fs-water-deep: #3f5670;
+  --fs-wood:  #6aa597;      /* Дерево — нефритовый клинок: ссылки */
+  --fs-wood-deep: #3f6f66;
+  --fs-fire:  #b8423f;      /* Огонь — алые ленты: акцент, главные кнопки */
+  --fs-fire-soft: #d0675f;
+  --fs-earth: #d2a45a;      /* Земля — янтарная фигурка: наведение, оценки */
+
+  /* --- Холодная ночь в горах (фоны) --- */
+  --fs-night:   #151a21;    /* фон за страницей */
+  --fs-page:    #212731;    /* страница */
+  --fs-surface: #29303a;    /* плашки, поля, цитаты */
+  --fs-raised:  #313945;    /* наведение */
+  --fs-pressed: #39424e;
+  --fs-border:  #3a434f;
+  --fs-border-soft: #2e3540;
+  --fs-menu:    #11151a;    /* верхнее меню */
+  --fs-deep:    #1b2027;    /* поля ввода, код */
+  --fs-inset:   #252b34;    /* содержимое спойлеров, раскрытые списки */
+
+  /* --- Текст: туманное серебро, без резкой белизны --- */
+  --fs-text:    #c3cad2;
+  --fs-text-2:  #adb5bf;
+  --fs-hint:    #98a1ac;
+  --fs-muted:   #7b848f;
+  --fs-heading: #d5dbe2;
+
+  /* --- Ссылки: нефрит → при наведении янтарь --- */
+  --fs-link: #86b6ad;
+  --fs-link-hover: #dcb06a;
+  --fs-link-active: #d0675f;
+
+  /* --- Размер текста (стандарт Шикимори — 13px) --- */
+  --fs-font-size: 14px;
+  --fs-line-height: 1.65;
+
+  /* --- Форма --- */
+  --fs-radius: 10px;
+  --fs-radius-big: 16px;
+
+  /* --- Снегопад на фоне: 1 — включён, 0 — выключен --- */
+  --fs-snow: 1;
+
+  /* --- Обложка профиля «Привал на снежном перевале» (рисунок из градиентов).
+         Своя картинка: замени весь блок на  --fs-cover: url(ССЫЛКА) center / cover; --- */
+  --fs-cover:
+    radial-gradient(ellipse 0.45% 6% at 50% 97%, #ffe2a8, transparent),
+    radial-gradient(ellipse 1.3% 9% at 50% 99%, rgba(240, 140, 70, 0.85), transparent),
+    radial-gradient(ellipse 24% 22% at 50% 100%, rgba(235, 150, 80, 0.30), transparent 70%),
+    conic-gradient(from 120deg at 8% 42%, #12161c 0 120deg, transparent 0),
+    conic-gradient(from 126deg at 92% 32%, #12161c 0 108deg, transparent 0),
+    conic-gradient(from 138deg at 80% 64%, #181d24 0 84deg, transparent 0),
+    conic-gradient(from 140deg at 19% 66%, #181d24 0 80deg, transparent 0),
+    radial-gradient(ellipse 75% 14% at 50% 100%, #161a21 0 98%, transparent 100%),
+    linear-gradient(180deg, transparent 55%, rgba(200, 212, 226, 0.10) 68%, transparent 84%),
+    conic-gradient(from 156deg at 28% 30%, #36414f 0 48deg, transparent 0),
+    conic-gradient(from 150deg at 37% 50%, #36414f 0 60deg, transparent 0),
+    conic-gradient(from 154deg at 63% 24%, #36414f 0 52deg, transparent 0),
+    conic-gradient(from 148deg at 72% 46%, #36414f 0 64deg, transparent 0),
+    conic-gradient(from 150deg at 45% 40%, #4a5666 0 60deg, transparent 0),
+    conic-gradient(from 146deg at 55% 52%, #4a5666 0 68deg, transparent 0),
+    conic-gradient(from 152deg at 85% 34%, #4a5666 0 56deg, transparent 0),
+    radial-gradient(circle at 80% 26%, #e9eef3 0 24px, rgba(220, 230, 240, 0.20) 28px, rgba(220, 230, 240, 0) 120px),
+    radial-gradient(1.2px 1.2px at 12% 18%, #e9eef3 99%, transparent),
+    radial-gradient(1px 1px at 24% 9%, #e9eef3 99%, transparent),
+    radial-gradient(1.4px 1.4px at 37% 22%, #e9eef3 99%, transparent),
+    radial-gradient(1px 1px at 46% 12%, #e9eef3 99%, transparent),
+    radial-gradient(1.2px 1.2px at 58% 30%, #e9eef3 99%, transparent),
+    radial-gradient(1px 1px at 63% 8%, #e9eef3 99%, transparent),
+    radial-gradient(1px 1px at 91% 12%, #e9eef3 99%, transparent),
+    radial-gradient(1.2px 1.2px at 5% 34%, #e9eef3 99%, transparent),
+    linear-gradient(180deg, #121821 0%, #1d2532 45%, #2b3442 80%, #33333a 100%);
+  --fs-cover-height: 240px;
+
+  /* --- Мягкие градиенты --- */
+  --fs-grad-page:    linear-gradient(180deg, #252c36 0, #212731 420px);
+  --fs-grad-surface: linear-gradient(180deg, #2c333d, #272d36);
+  --fs-grad-raised:  linear-gradient(180deg, #343b47, #2e3540);
+  --fs-grad-menu:    linear-gradient(180deg, #1a1f27, #11151a);
+  --fs-grad-button:  linear-gradient(180deg, #9a3c3e, #7c2f32);
+  --fs-grad-button-hover: linear-gradient(180deg, #aa4446, #8a3538);
+
+  /* --- Шрифт сайта --- */
+  --font-main: "Nunito", "Segoe UI", Arial, sans-serif;
+  --font-alt: var(--font-main);
+  --font-alt-text-letter-spacing: 0;
+  --font-alt-hadline-letter-spacing: 0.02em;
+
+  /* --- Переменные самого Шикимори --- */
+  --link-color: var(--fs-link);
+  --link-hover-color: var(--fs-link-hover);
+  --link-active-color: var(--fs-link-active);
+  --headline-color: var(--fs-heading);
+  --headline-background-color: transparent;
+  --headline-border-color: transparent;
+  --icon-color: var(--fs-text-2);
+}}
+
+
+/* ================================================================
+   1. ОСНОВА: холодная ночь, тёплый огонь, страница
+   ================================================================ */
+@media {
+  html {
+    background: var(--fs-night);
+    color: var(--fs-text);
+    color-scheme: dark;
+    scrollbar-color: #4a5562 var(--fs-night);
+  }
+
+  body {
+    color: var(--fs-text);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(130, 150, 175, 0.16), transparent 70%),
+      radial-gradient(1300px 600px at 50% 115%, rgba(220, 130, 70, 0.10), transparent 65%),
+      var(--fs-night) !important;
+    background-attachment: fixed !important;
+  }
+
+  ::selection {
+    background: rgba(184, 66, 63, 0.45);
+    color: #f3eeee;
+  }
+
+  .l-page {
+    background: var(--fs-page) var(--fs-grad-page);
+    color: var(--fs-text);
+  }
+
+  /* Один шрифт на весь сайт */
+  body,
+  input,
+  textarea,
+  select,
+  button,
+  .l-top_menu-v2,
+  .l-top_menu-v2 *:not([class*="icon"]):not(.glyph),
+  .b-text_with_paragraphs,
+  .tooltip-inner,
+  .ProseMirror {
+    font-family: var(--font-main) !important;
+  }
+
+  /* Текст крупнее и свободнее */
+  .b-text_with_paragraphs,
+  .b-comment .body,
+  .b-message .body,
+  .b-topic .body,
+  [class^="c-descr"] .text, /* блок описания: полное имя класса писать нельзя — в нём есть запрещённое на Шикимори слово */
+  .b-entry-info .line,
+  .about .body,
+  .b-review .body {
+    font-size: var(--fs-font-size);
+    line-height: var(--fs-line-height);
+  }
+
+  a, .b-link, .b-js-link {
+    transition: color 0.25s ease, background-color 0.25s ease;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--fs-wood);
+    outline-offset: 2px;
+  }
+}
+
+
+/* ================================================================
+   2. ТЕКСТ: всё, что у Шикимори прописано тёмным
+   ================================================================ */
+@media {
+  /* Основной текст */
+  .l-page .b-comment .body,
+  .l-page .b-message .body,
+  .l-page .b-text_with_paragraphs,
+  .l-page .body-inner,
+  .l-page .b-topic .body,
+  .l-page .b-quote .quote-content,
+  .l-page .b-quote-v2 .quote-content,
+  .l-page .b-quote .quoteable,
+  .l-page .b-list li,
+  .l-page .l-content .block,
+  .l-page .b-input label,
+  .l-page .b-input .control-label,
+  .l-page label.checkbox,
+  .l-page .page_background_color p,
+  .l-page .history-page .mischeadline,
+  .l-page .b-user_history-line,
+  .l-page .b-user_history-line > span,
+  .l-page .b-menu-line,
+  .l-page .b-menu-line .status,
+  .l-page .rate-show .episodes,
+  .l-page .rate-number span,
+  .l-page .c-score-presets .c-score-preset,
+  .l-page .status-line > span,
+  .l-page .section.created_at time,
+  .l-page .section.changed_at time,
+  .l-page .section.main .comments,
+  .l-page .author > span,
+  .l-page .no-hover span,
+  .l-page .b-entry-info .line .value,
+  .l-page .line .value,
+  .l-page .b-stats_bar .stat_names .stat_name a,
+  .l-page header.head h1,
+  .l-page header.head h2,
+  .l-page header.head h1 a.reload,
+  .l-page header.head .notice,
+  .l-page .notice span,
+  .l-page .b-footer_vote .notice,
+  .l-page .text-score .score-value,
+  .l-page .text-score .score-notice,
+  .l-page .c-ms-field .c-ms-title,
+  .l-page .title .label,
+  .l-page .title .value,
+  .l-page .b-hot_topics-v2 .subject,
+  .l-page .b-tooltipped {
+    color: var(--fs-text) !important;
+  }
+
+  /* Второстепенный текст */
+  .l-page .misc > span,
+  .l-page span.misc > span,
+  .l-page .b-catalog_entry .misc,
+  .l-page .line .key,
+  .l-page .line .x_label,
+  .l-page .line.multiline .key,
+  .l-page .comments-loader,
+  .l-page .b-postloader,
+  .l-page .b-show_more,
+  .l-page .other-names span,
+  .l-page .status-line .comments,
+  .l-page .section.main .collection-size,
+  .l-page .user-rate-label,
+  .l-page .user-rate-label b,
+  .l-page .times .time.checked,
+  .l-page .watch-online .kind,
+  .l-page .navigation-node .count,
+  .l-page .status-counter .status,
+  .l-page .icon-preview span,
+  .l-page .icon-source span,
+  .l-footer .copyright,
+  .l-footer .copyright .date {
+    color: var(--fs-hint) !important;
+  }
+  .l-page a > .title,
+  .l-page .header > .title,
+  .l-page .link > .title,
+  .l-page .total-rates,
+  .l-page .label > span,
+  .l-page .c-additionals b,
+  .l-page .activity .title {
+    color: var(--fs-text-2) !important;
+  }
+
+  /* Жирный и курсив внутри текстов — наследуют цвет */
+  .l-page .body b, .l-page .body strong, .l-page .body em, .l-page .body u, .l-page .body del,
+  .l-page .body-inner b, .l-page .body-inner strong, .l-page .body-inner em,
+  .l-page .block > strong, .l-page .block > em, .l-page li strong, .l-page li em {
+    color: inherit !important;
+  }
+
+  /* Все ссылки — нефрит. Низкая специфичность (:where), чтобы исключения ниже побеждали */
+  .l-page :where(a:not(.b-button):not(.b-link_button):not(.b-tag):not(.tag-link):not([class*="b-anime_status_tag"])),
+  .l-page :where(a .name-ru, a .name-en, a.b-link > span, .b-mention > span, .b-lang_trigger span, .vote span, footer .hide, .b-spoiler label, .editor-collapse, .editor-expand, .b-js-link),
+  .l-footer :where(a) {
+    color: var(--fs-link) !important;
+  }
+  .l-page :where(a:not(.b-button):not(.b-link_button):not(.b-tag):not(.tag-link):not([class*="b-anime_status_tag"])):hover,
+  .l-page :where(a:hover .name-ru, a:hover .name-en, a.b-link:hover > span, .b-mention:hover > span, .b-spoiler label:hover, .b-js-link:hover),
+  .l-footer :where(a):hover {
+    color: var(--fs-link-hover) !important;
+  }
+
+  .l-page .b-critique_votes .votes-against { color: var(--fs-fire-soft) !important; }
+}
+
+
+/* ================================================================
+   3. ЗАГОЛОВКИ: серебро, под ними алая нить
+   ================================================================ */
+@media {
+  .headline,
+  .midheadline,
+  .subheadline,
+  .mischeadline,
+  header.head h1,
+  header.head h2 {
+    font-family: var(--font-main) !important;
+  }
+  header.head h1,
+  header.head h2 { font-weight: 700; }
+
+  .headline,
+  .midheadline,
+  .subheadline {
+    background: transparent !important;
+    border-left: 0 !important;
+    color: var(--fs-heading) !important;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding-left: 2px;
+    position: relative;
+  }
+  /* Нить под заголовком: алая лента → янтарь → туман */
+  .headline::after,
+  .midheadline::after,
+  .subheadline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--fs-fire), var(--fs-earth) 30%, rgba(127, 156, 184, 0.25) 65%, transparent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .headline.skyblue::after, .midheadline.blue::after { background: linear-gradient(90deg, var(--fs-water), transparent); }
+  .midheadline.green::after                          { background: linear-gradient(90deg, var(--fs-wood), transparent); }
+  .midheadline.red::after, .headline.magenta::after  { background: linear-gradient(90deg, var(--fs-fire-soft), transparent); }
+  .headline.orange::after                            { background: linear-gradient(90deg, var(--fs-earth), transparent); }
+
+  /* Ссылки-заголовки — тот же цвет, что и заголовки */
+  .l-page .headline > a,
+  .l-page .midheadline > a,
+  .l-page .subheadline > a,
+  .l-page .subheadline > a .name-ru,
+  .l-page header.head h1 a,
+  .l-page header.head h2 a,
+  .l-page header.head h2 span {
+    color: var(--fs-heading) !important;
+  }
+  .l-page .headline > a:hover,
+  .l-page .midheadline > a:hover,
+  .l-page .subheadline > a:hover,
+  .l-page header.head h1 a:hover,
+  .l-page header.head h2 a:hover { color: var(--fs-link-hover) !important; }
+  .l-page header.head a.back { color: var(--fs-hint) !important; }
+}
+
+
+/* ================================================================
+   4. ПОВЕРХНОСТИ: плашки, теги, цитаты, спойлеры, код, кнопки
+   ================================================================ */
+@media {
+  .comments-loader,
+  .b-postloader,
+  .b-footer_vote,
+  .b-hot_topics-v2,
+  a.other-names,
+  .b-show_more {
+    background: var(--fs-grad-surface) !important;
+    border-color: var(--fs-border) !important;
+    border-radius: var(--fs-radius);
+  }
+  .comments-loader:hover, .b-postloader:hover, .b-show_more:hover {
+    background: var(--fs-grad-raised) !important;
+  }
+
+  /* Жанры, темы, студии */
+  .b-tag,
+  .b-anime_status_tag.studio,
+  .b-anime_status_tag.publisher {
+    background: var(--fs-surface) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-radius: 999px;
+    color: var(--fs-text-2) !important;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .b-tag .genre-ru, .b-tag .genre-en, .b-tag span { color: inherit !important; }
+  .b-tag:hover { color: var(--fs-link-hover) !important; border-color: #4a5562 !important; }
+
+  /* Метки типов: стихии */
+  .tag-link.anime-tag  { background: #3a2226 !important; border-color: #55303a !important; color: #e3a6a0 !important; }
+  .tag-link.manga-tag  { background: #212c39 !important; border-color: #2f3f52 !important; color: #a9bfd6 !important; }
+  .tag-link.ranobe-tag { background: #1f302d !important; border-color: #2e4642 !important; color: #a6cfc6 !important; }
+
+  /* Статусы аниме — приглушённые */
+  .b-anime_status_tag.released,
+  .b-anime_status_tag.collection { background: #2f4d46 !important; border-color: #3c5f57 !important; color: #d8ebe6 !important; }
+  .b-anime_status_tag.ongoing    { background: #34506d !important; border-color: #405f80 !important; color: #e0eaf4 !important; }
+  .b-anime_status_tag.anons      { background: #7d3436 !important; border-color: #923d3f !important; color: #f6e2e1 !important; }
+  .b-anime_status_tag.news       { background: #7a5528 !important; border-color: #8e6430 !important; color: #f6ead8 !important; }
+  .b-anime_status_tag.critique   { background: #5e3346 !important; border-color: #713d54 !important; color: #f3e1e8 !important; }
+  .b-anime_status_tag.other      { background: #343c47 !important; border-color: #424b57 !important; color: var(--fs-text) !important; }
+
+  /* Оффтоп */
+  .b-offtopic_marker::before {
+    background: #3a2226 !important;
+    border-color: #55303a !important;
+    color: #e3a6a0 !important;
+    border-radius: 6px;
+  }
+  /* Метка «новое» — индиго вместо яркого синего */
+  .b-new_marker::before {
+    background: var(--fs-water-deep) !important;
+    border-color: var(--fs-water-deep) !important;
+    color: #e3ebf3 !important;
+    border-radius: 6px;
+  }
+  .b-offtopic_marker.off::before {
+    background: var(--fs-grad-surface) !important;
+    border-color: var(--fs-border) !important;
+    color: var(--fs-hint) !important;
+  }
+
+  /* Цитаты */
+  .b-quote,
+  .b-quote-v2 {
+    background: var(--fs-surface) !important;
+    border: 0 !important;
+    border-left: 3px solid var(--fs-water) !important;
+    border-radius: 0 var(--fs-radius) var(--fs-radius) 0;
+    color: var(--fs-text-2);
+  }
+
+  /* Спойлеры — плашкой по размеру заголовка */
+  .b-spoiler_block > span {
+    display: inline-flex !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 2px 12px !important;
+    background: var(--fs-grad-surface) !important;
+    color: var(--fs-text) !important;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .b-spoiler_block > span:hover { background: var(--fs-grad-raised) !important; color: var(--fs-link-hover) !important; }
+  .b-spoiler_block.is-opened > span { border-radius: 8px 8px 0 0; }
+  .b-spoiler_block > div {
+    background: var(--fs-inset) !important;
+    border-left: 3px solid var(--fs-fire) !important;
+    color: var(--fs-text);
+    border-radius: 0 8px 8px 8px;
+  }
+
+  /* Код */
+  .b-code_inline,
+  code {
+    background: #2a2f38 !important;
+    border-color: #3a414c !important;
+    color: #e3a6a0 !important;
+  }
+  .b-code-v2, pre {
+    background: var(--fs-deep) !important;
+    color: var(--fs-text) !important;
+    border-radius: var(--fs-radius);
+  }
+
+  .b-height_shortener .shade {
+    background: linear-gradient(to bottom, rgba(33, 39, 49, 0), var(--fs-page)) !important;
+  }
+
+  /* Кнопки: главная — алая лента */
+  .b-button,
+  .b-link_button,
+  input[type="submit"],
+  .btn-submit {
+    background: var(--fs-grad-button) !important;
+    color: #f3e9e8 !important;
+    border: 0 !important;
+    border-radius: 8px;
+  }
+  .b-button:hover,
+  .b-link_button:hover,
+  input[type="submit"]:hover,
+  .btn-submit:hover {
+    background: var(--fs-grad-button-hover) !important;
+  }
+
+  /* Разделители */
+  .b-comment,
+  .b-message,
+  .b-topic,
+  .b-topic-preview,
+  .b-db_entry-variant-list_item,
+  ul > li.entry,
+  .entry,
+  a.topic,
+  .ProseMirror {
+    border-color: var(--fs-border-soft) !important;
+  }
+
+  .b-tooltipped.dotted { border-bottom-color: var(--fs-muted) !important; }
+}
+
+
+/* ================================================================
+   5. ПОЛЯ ВВОДА, РЕДАКТОРЫ, НАСТРОЙКИ
+   ================================================================ */
+@media {
+  input,
+  textarea,
+  select,
+  .ProseMirror,
+  .b-shiki_editor textarea {
+    background: var(--fs-deep) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-radius: 8px;
+    color: var(--fs-text) !important;
+  }
+  input::placeholder,
+  textarea::placeholder { color: var(--fs-muted); }
+  input:focus,
+  textarea:focus,
+  select:focus { border-color: var(--fs-water-deep) !important; }
+  input[type="checkbox"],
+  input[type="radio"] { accent-color: var(--fs-wood); }
+
+  /* Панель кнопок редактора */
+  .menubar,
+  .b-shiki_editor .buttons {
+    background: var(--fs-surface) !important;
+    border-color: var(--fs-border) !important;
+    border-radius: 8px 8px 0 0;
+  }
+  .l-page .menubar button,
+  .l-page .menubar .icon { color: var(--fs-text-2) !important; }
+  .l-page .menubar button:hover { color: var(--fs-link-hover) !important; }
+  .l-page .menubar button.is-disabled,
+  .l-page .menubar button:disabled { color: var(--fs-muted) !important; opacity: 0.6; }
+
+  /* Редактор CSS */
+  .CodeMirror {
+    background: var(--fs-deep) !important;
+    color: var(--fs-text) !important;
+    border-color: var(--fs-border) !important;
+  }
+  .CodeMirror-gutters { background: var(--fs-page) !important; border-color: var(--fs-border) !important; }
+  .CodeMirror-cursor { border-left-color: var(--fs-earth) !important; }
+  .CodeMirror-linenumber { color: var(--fs-muted) !important; }
+
+  .noUi-target { background: var(--fs-surface) !important; border-color: var(--fs-border) !important; box-shadow: none !important; }
+  .noUi-handle { background: var(--fs-metal) !important; border-color: var(--fs-metal) !important; box-shadow: none !important; }
+  .noUi-connect { background: var(--fs-wood) !important; }
+}
+
+
+/* ================================================================
+   6. СПИСКИ, СТАТУСЫ, ГРАФИКИ — по стихиям
+   ================================================================ */
+@media {
+  /* «Добавить в список»: по умолчанию — спокойная сталь, без синевы */
+  .b-add_to_list .trigger,
+  .b-add_to_list .option {
+    background: var(--fs-grad-surface) !important;
+    border: 1px solid var(--fs-border) !important;
+    color: var(--fs-text) !important;
+  }
+  .b-add_to_list .trigger { border-radius: 8px; }
+  .b-add_to_list .trigger:hover,
+  .b-add_to_list .option:hover { background: var(--fs-grad-raised) !important; color: var(--fs-link-hover) !important; }
+  /* Раскрытый список статусов — без лишней подложки */
+  .b-add_to_list .expanded-options {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .b-add_to_list .expanded-options .option {
+    border-top: 0 !important;
+    background: var(--fs-inset) !important;
+  }
+  .b-add_to_list .expanded-options .option:last-child { border-radius: 0 0 8px 8px; }
+  .b-add_to_list .trigger-arrow,
+  .b-add_to_list .edit-trigger { color: inherit !important; opacity: 0.75; }
+  .b-add_to_list .text::before,
+  .b-add_to_list .status-name::before { color: inherit !important; }
+
+  /* «развернуть» у длинных блоков */
+  .l-page .b-height_shortener .expand span,
+  .l-page .expand span { color: var(--fs-link) !important; }
+
+  /* Металл — отложено */
+  .b-add_to_list.on_hold .trigger { background: #2b3038 !important; border-color: #3d444e !important; color: #c9d0d8 !important; }
+  /* Дерево — смотрю / пересматриваю */
+  .b-add_to_list.watching .trigger,
+  .b-add_to_list.rewatching .trigger { background: #1f302d !important; border-color: #2e4642 !important; color: #a6cfc6 !important; }
+  /* Земля — просмотрено */
+  .b-add_to_list.completed .trigger { background: #2f2a20 !important; border-color: #4a3f2b !important; color: #dcbf86 !important; }
+  /* Огонь — брошено */
+  .b-add_to_list.dropped .trigger { background: #34212a !important; border-color: #4f2f38 !important; color: #e3a6a0 !important; }
+
+  /* Распределение оценок и «в списках у людей» — приглушённая сталь */
+  .bar-container .bar,
+  .bar.simple .bar { color: var(--fs-metal) !important; }
+  .bar-container .bar.s0, .bar.simple .bar.s0 { background: #5b7690 !important; }
+  .bar-container .bar.s1, .bar.simple .bar.s1 { background: #4d657c !important; }
+  .bar-container .bar.s2, .bar.simple .bar.s2 { background: #425669 !important; }
+  .bar-container .bar.s3, .bar.simple .bar.s3 { background: #394959 !important; }
+
+  /* Полосы списков в профиле */
+  .b-stats_bar .bar { background: var(--fs-surface) !important; border-radius: 999px; overflow: hidden; }
+  .b-stats_bar .bar .first  { background: #5d8f85 !important; color: #eef3f2 !important; }
+  .b-stats_bar .bar .second { background: #5b7690 !important; color: #eef3f2 !important; }
+  .b-stats_bar .bar .third  { background: #8a3f42 !important; color: #f3e9e8 !important; }
+  .b-stats_bar.manga .bar .first  { background: #b08a4d !important; }
+  .b-stats_bar.manga .bar .second { background: #7c6a55 !important; }
+
+  /* Звёзды — янтарь, при наведении алый */
+  .b-rate .stars.background { color: #3a424d !important; }
+  .b-rate .stars.score { color: var(--fs-earth) !important; }
+  .b-rate .stars.hover { color: var(--fs-fire-soft) !important; }
+
+  /* Фильтры отзывов */
+  .navigation-node { background: var(--fs-grad-surface) !important; border-color: var(--fs-border) !important; color: var(--fs-text-2) !important; }
+  .navigation-node.is-active { background: var(--fs-grad-raised) !important; border-color: var(--fs-metal) !important; color: var(--fs-heading) !important; }
+  .navigation-node-positive { border-left-color: var(--fs-wood) !important; }
+  .navigation-node-neutral  { border-left-color: var(--fs-water) !important; }
+  .navigation-node-negative { border-left-color: var(--fs-fire-soft) !important; }
+  .review-info .opinion.positive { background: #1f302d !important; color: #a6cfc6 !important; }
+  .review-info .opinion.neutral  { background: #212c39 !important; color: #a9bfd6 !important; }
+  .review-info .opinion.negative { background: #34212a !important; color: #e3a6a0 !important; }
+
+  /* Таблица списка */
+  .p-user_rates-index .list-lines tr:hover,
+  .p-user_rates-index .list-lines .selectable:hover { background: var(--fs-surface) !important; }
+  .p-user_rates-index .list-lines tr .index { color: var(--fs-muted) !important; }
+  .p-user_rates-index .l-content .order-control { color: var(--fs-text-2) !important; }
+  .p-user_rates-index .list-lines tr td .ongoing { color: var(--fs-water) !important; }
+  .p-user_rates-index .list-lines tr td .anons { color: var(--fs-fire-soft) !important; }
+  .p-user_rates-index .list-lines tr td .rewatches { color: var(--fs-wood) !important; }
+
+  /* Прочее */
+  .f-user .my-list { background: var(--fs-grad-surface) !important; border-color: var(--fs-border) !important; }
+  .l-page .content > .progress { background: var(--fs-raised) !important; }
+  .image-cutter.see-more { border-color: var(--fs-border) !important; }
+}
+
+
+/* ================================================================
+   7. ВЕРХНЕЕ МЕНЮ, ПОИСК, ВСПЛЫВАШКИ, ПОДВАЛ
+   ================================================================ */
+@media {
+  .l-top_menu-v2 {
+    background: var(--fs-menu) !important;
+    border-bottom: 1px solid #1c222a;
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.9);
+  }
+  .l-top_menu-v2 .submenu {
+    background: #161b21 !important;
+    border-color: var(--fs-border) !important;
+    border-radius: 0 0 var(--fs-radius) var(--fs-radius);
+  }
+  .l-top_menu-v2 .submenu > a { color: var(--fs-text) !important; }
+  .l-top_menu-v2 .submenu > a:hover,
+  .l-top_menu-v2 .submenu > a.active { background: var(--fs-raised) !important; color: var(--fs-link-hover) !important; }
+  .l-top_menu-v2 .menu-icon:hover,
+  .l-top_menu-v2 .menu-icon.active,
+  .l-top_menu-v2 .menu-dropdown > span:focus,
+  .l-top_menu-v2 .menu-dropdown.active > span { background-color: #1b2128 !important; }
+  .l-top_menu-v2 .menu-icon[data-count]::after {
+    background: var(--fs-fire) !important;
+    border-color: var(--fs-menu) !important;
+    color: #f6ecea !important;
+  }
+
+  .l-top_menu-v2 .global-search input {
+    background: #171c22 !important;
+    border: 1px solid #262d36 !important;
+    color: var(--fs-text) !important;
+    border-radius: 999px;
+  }
+  .l-top_menu-v2 .global-search .search-marker,
+  .l-top_menu-v2 .global-search .clear { color: var(--fs-hint) !important; }
+  .l-top_menu-v2.is-search-focus .global-search .search-marker { color: var(--fs-earth) !important; }
+  .l-top_menu-v2 .global-search .hotkey-marker { border-color: #3a434e !important; color: var(--fs-muted) !important; }
+  .l-top_menu-v2 .global-search .search-results,
+  .search-results {
+    background: #181d23 !important;
+    color: var(--fs-text) !important;
+    border: 1px solid var(--fs-border);
+    border-radius: 0 0 var(--fs-radius) var(--fs-radius);
+  }
+  .l-top_menu-v2 .global-search .search-results .search-mode {
+    color: var(--fs-text-2) !important;
+    border-top-color: var(--fs-border-soft) !important;
+  }
+  .l-top_menu-v2 .global-search .search-results .search-mode.active,
+  .l-top_menu-v2 .global-search .search-results .search-mode:hover { background: var(--fs-raised) !important; color: var(--fs-heading) !important; }
+  .search-results .b-db_entry-variant-list_item,
+  .search-results .nothing_found { color: var(--fs-text) !important; }
+
+  /* Подсказки и карточки */
+  .tipsy-inner {
+    background: var(--fs-surface) !important;
+    color: var(--fs-text) !important;
+    box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.8) !important;
+    border-radius: 8px;
+  }
+  .tipsy-arrow { border-color: var(--fs-surface) !important; border-left-color: transparent !important; border-right-color: transparent !important; }
+  .tooltip-inner,
+  .b-catalog_entry-tooltip,
+  .b-tooltip,
+  .bubbled-content {
+    background: #252b34 !important;
+    border: 1px solid var(--fs-border) !important;
+    color: var(--fs-text) !important;
+    border-radius: var(--fs-radius);
+    box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.85);
+  }
+  .tooltip-inner .b-prgrph,
+  .tooltip-inner .line .key,
+  .tooltip-inner .line .value { color: var(--fs-text-2) !important; }
+  .tooltip-arrow { filter: brightness(0.2) saturate(0.3); }
+  .tooltip-inner .close,
+  .clearfix > .close {
+    background: var(--fs-raised) !important;
+    color: var(--fs-text-2) !important;
+    border-radius: 50%;
+  }
+  .b-modal > .inner,
+  .b-modal .inner {
+    background: var(--fs-page) !important;
+    color: var(--fs-text) !important;
+    border-radius: var(--fs-radius);
+  }
+
+  .b-comments-notifier {
+    background: var(--fs-fire) !important;
+    color: #f6ecea !important;
+    border-radius: 8px;
+  }
+
+  .b-feedback { background: transparent !important; }
+  .b-feedback .marker-text {
+    background: var(--fs-raised) !important;
+    color: var(--fs-text-2) !important;
+    border-radius: 0 8px 8px 0;
+  }
+  .b-feedback .marker-text:hover { background: var(--fs-pressed) !important; color: var(--fs-link-hover) !important; }
+
+  .l-footer { color: var(--fs-hint); }
+}
+
+
+/* ================================================================
+   8. ОТДЕЛКА (только большие экраны)
+   ================================================================ */
+@media (min-width: 1024px) {
+  .l-page {
+    border-radius: 0 0 var(--fs-radius-big) var(--fs-radius-big);
+    box-shadow:
+      0 0 0 1px #262d36,
+      0 30px 80px -30px rgba(0, 0, 0, 0.85);
+    margin-bottom: 36px;
+  }
+
+  /* Нить пяти стихий под меню (круг порождения) */
+  .l-top_menu-v2 {
+    background:
+      linear-gradient(90deg, var(--fs-wood), var(--fs-fire), var(--fs-earth), var(--fs-metal), var(--fs-water)) left bottom / 100% 1px no-repeat,
+      var(--fs-grad-menu) !important;
+    background-color: var(--fs-menu) !important;
+  }
+
+  .b-catalog_entry .image-cutter,
+  .b-catalog_entry .image-decor,
+  .c-poster img,
+  .b-db_entry .c-poster img {
+    border-radius: 8px;
+  }
+  .b-catalog_entry .cover { transition: transform 0.3s ease; }
+  .b-catalog_entry .cover:hover { transform: translateY(-3px); }
+  .b-catalog_entry .cover:hover .image-cutter { box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.9); }
+
+  .b-comment > .inner header img,
+  .b-message > .inner header img,
+  .b-topic > .inner header img,
+  .b-user16 img,
+  .b-mention img,
+  .l-top_menu-v2 .menu-dropdown.profile img,
+  .p-profiles .c-friends img {
+    border-radius: 50%;
+  }
+
+  .b-image img,
+  .b-video .video-link,
+  .b-video img { border-radius: 8px; }
+}
+
+
+/* ================================================================
+   9. ПРОФИЛЬ: обложка «Привал на снежном перевале»
+   ================================================================ */
+@media (min-width: 1024px) {
+  .p-profiles-show .profile-head::before {
+    content: "";
+    display: block;
+    height: var(--fs-cover-height);
+    margin: -15px -15px 18px;
+    background: var(--fs-cover);
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid #262d36;
+  }
+
+  .p-profiles .profile-head .c-brief .avatar img {
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 3px var(--fs-page),
+      0 0 0 4px rgba(223, 228, 234, 0.35),
+      0 8px 26px -6px rgba(0, 0, 0, 0.7);
+  }
+  .p-profiles .profile-head .c-brief header h1 {
+    color: var(--fs-heading);
+    font-family: var(--font-main) !important;
+    font-weight: 800;
+  }
+}
+
+
+/* ================================================================
+   10. ЖИВОЙ ФОН: тихий снег и дыхание огня
+   (отключается, если в системе включено «уменьшить движение»)
+   ================================================================ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  /* Отсвет костра снизу */
+  body::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 55vh;
+    background: radial-gradient(900px 380px at 50% 100%, rgba(225, 130, 70, 0.10), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: fs-hearth 7s ease-in-out infinite alternate;
+  }
+  /* Редкий снег по краям, за страницей */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 20px 30px, rgba(223, 228, 234, 0.9) 99%, transparent),
+      radial-gradient(1.2px 1.2px at 140px 110px, rgba(223, 228, 234, 0.7) 99%, transparent),
+      radial-gradient(2px 2px at 90px 200px, rgba(223, 228, 234, 0.8) 99%, transparent),
+      radial-gradient(1.3px 1.3px at 230px 260px, rgba(223, 228, 234, 0.6) 99%, transparent),
+      radial-gradient(1.7px 1.7px at 260px 60px, rgba(223, 228, 234, 0.8) 99%, transparent);
+    background-size: 300px 300px;
+    opacity: calc(var(--fs-snow) * 0.35);
+    pointer-events: none;
+    z-index: 0;
+    animation: fs-snow 40s linear infinite;
+  }
+  @keyframes fs-hearth {
+    0%   { opacity: 0.55; }
+    40%  { opacity: 0.85; }
+    70%  { opacity: 0.65; }
+    100% { opacity: 1; }
+  }
+  @keyframes fs-snow {
+    from { background-position: 0 0; }
+    to   { background-position: 60px 600px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ================================================================
+   11. ШАПКА, ПОДСКАЗКИ, ГРАФИКИ — единый стиль и плавность
+   ================================================================ */
+@media {
+  /* Кнопки меню («Аниме», «Профиль», ник) — как часть шапки, без серых плашек */
+  .l-top_menu-v2 .menu-dropdown > span,
+  .l-top_menu-v2 .menu-dropdown > .menu-icon,
+  .l-top_menu-v2 .menu-dropdown > .submenu-triangle,
+  .l-top_menu-v2 .menu-icon.trigger {
+    background: transparent !important;
+    color: var(--fs-text) !important;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .l-top_menu-v2 .menu-dropdown:hover > span,
+  .l-top_menu-v2 .menu-dropdown.active > span,
+  .l-top_menu-v2 .menu-dropdown > span:focus,
+  .l-top_menu-v2 .menu-icon:hover {
+    background: rgba(223, 228, 234, 0.07) !important;
+    color: var(--fs-heading) !important;
+  }
+  .l-top_menu-v2 .menu-dropdown > span span,
+  .l-top_menu-v2 .menu-dropdown .nickname { color: inherit !important; font-weight: 700; }
+  .l-top_menu-v2 .menu-icon,
+  .l-top_menu-v2 .menu-icon::before { color: var(--fs-text-2) !important; }
+  .l-top_menu-v2 .menu-dropdown.profile img { box-shadow: 0 0 0 1px rgba(223, 228, 234, 0.25); }
+  .l-top_menu-v2 .submenu {
+    background: linear-gradient(180deg, #181d24, #13171d) !important;
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.9);
+  }
+  .l-top_menu-v2 .submenu .legend { color: var(--fs-hint) !important; font-weight: 800; letter-spacing: 0.06em; }
+  .l-top_menu-v2 .global-search input {
+    background: linear-gradient(180deg, #1a1f26, #151a20) !important;
+  }
+
+  /* Подсказка при наведении: одна рамка, скруглённые картинки */
+  .tooltip-inner .b-catalog_entry-tooltip,
+  .tooltip-inner .b-tooltip,
+  .tooltip-inner .bubbled-content {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .tooltip-inner {
+    background: linear-gradient(180deg, #282e38, #222831) !important;
+  }
+  .tooltip-inner img {
+    border-radius: 8px;
+  }
+  .tooltip-inner a,
+  .tooltip-inner a .name-ru,
+  .tooltip-inner a .name-en { color: var(--fs-link) !important; }
+  .tooltip-inner a:hover { color: var(--fs-link-hover) !important; }
+  .tooltip-inner .line .key,
+  .tooltip-inner .label { color: var(--fs-hint) !important; }
+
+  /* Галочки на полосе времени — нефрит */
+  .lifetime .times .time.checked::before { color: var(--fs-wood) !important; }
+
+  /* Полоса «Время за аниме и мангой» — плавно, без красного конца */
+  .lifetime.b-stats_bar .bar .first {
+    background: linear-gradient(90deg, #3f6f66, #6aa597 60%, #7f9cb8) !important;
+  }
+  .lifetime.b-stats_bar .bar .second,
+  .lifetime.b-stats_bar .bar .third {
+    background: var(--fs-raised) !important;
+  }
+  .lifetime.b-stats_bar .cut { background: rgba(223, 228, 234, 0.35) !important; }
+
+  /* Полосы списков — мягкие градиенты */
+  .b-stats_bar.anime .bar .first  { background: linear-gradient(90deg, #4a7a70, #6aa597) !important; }
+  .b-stats_bar.anime .bar .second { background: linear-gradient(90deg, #4b6480, #6d8aa7) !important; }
+  .b-stats_bar.anime .bar .third  { background: linear-gradient(90deg, #6e3437, #93494a) !important; }
+  .b-stats_bar.manga .bar .first  { background: linear-gradient(90deg, #9a7740, #c79d58) !important; }
+  .b-stats_bar.manga .bar .second { background: linear-gradient(90deg, #6b5b49, #8a7660) !important; }
+
+  /* График активности — столбики светлеют кверху, как дымка */
+  .bar.vertical .line .bar.s0,
+  .bar.simple.vertical .bar.s0 { background: linear-gradient(180deg, #8aa6c0, #5b7690) !important; }
+  .bar.vertical .line .bar.s1,
+  .bar.simple.vertical .bar.s1 { background: linear-gradient(180deg, #7590aa, #4d657c) !important; }
+  .bar.vertical .line .bar.s2,
+  .bar.simple.vertical .bar.s2 { background: linear-gradient(180deg, #627b93, #425669) !important; }
+  .bar.vertical .line .bar.s3,
+  .bar.simple.vertical .bar.s3 { background: linear-gradient(180deg, #546a80, #394959) !important; }
+  .bar.vertical .line .bar { border-radius: 3px 3px 0 0; }
+
+  /* Оценки людей / в списках — горизонтальные градиенты */
+  .bar.horizontal .bar.s0, .bar-container .bar.s0 { background: linear-gradient(90deg, #4d657c, #7391ad) !important; }
+  .bar.horizontal .bar.s1, .bar-container .bar.s1 { background: linear-gradient(90deg, #455b70, #64809b) !important; }
+  .bar.horizontal .bar.s2, .bar-container .bar.s2 { background: linear-gradient(90deg, #3d5062, #566f86) !important; }
+  .bar.horizontal .bar.s3, .bar-container .bar.s3 { background: linear-gradient(90deg, #354555, #4a5f73) !important; }
+  .bar-container .bar { border-radius: 0 4px 4px 0; }
+}
+
+
+/* ================================================================
+   12. СПОЙЛЕРЫ, ТЕГИ, КАРТОЧКИ, ПОЧТА, ШАПКА (v2.2)
+   ================================================================ */
+@media {
+  /* Спойлер (старый вид [spoiler=…]): закрытый — плашка-свиток.
+     Сайт прячет заголовок через style="display: none" — его не трогаем */
+  /* По размеру заголовка, прямо в строке текста */
+  .l-page .b-spoiler > label:not([style*="none"]) { display: inline-flex !important; }
+  .l-page .b-spoiler > label {
+    align-items: center;
+    gap: 7px;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 2px 1px;
+    padding: 2px 11px;
+    vertical-align: middle;
+    line-height: 1.5;
+    background: var(--fs-grad-surface) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-radius: var(--fs-radius);
+    color: var(--fs-text) !important;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  }
+  .l-page .b-spoiler > label::before {
+    content: "卷";
+    color: var(--fs-earth);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .l-page .b-spoiler > label::after {
+    content: "▾";
+    color: var(--fs-hint);
+    font-size: 11px;
+  }
+  .l-page .b-spoiler > label:hover {
+    background: var(--fs-grad-raised) !important;
+    border-color: #4a5562 !important;
+    color: var(--fs-link-hover) !important;
+  }
+
+  /* Открытый: ярлычок «свернуть» сверху и рамка вокруг содержимого */
+  .l-page .b-spoiler .content > .before {
+    display: flex !important;
+    align-items: center;
+    width: fit-content;
+    margin-top: 4px;
+    padding: 2px 12px;
+    background: var(--fs-grad-surface);
+    border: 1px solid var(--fs-border);
+    border-bottom: 0;
+    border-radius: var(--fs-radius) var(--fs-radius) 0 0;
+    cursor: pointer;
+  }
+  .l-page .b-spoiler .content > .before::before {
+    content: "卷  свернуть ▴" !important;
+    color: var(--fs-hint) !important;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .l-page .b-spoiler .content > .before:hover::before { color: var(--fs-link-hover) !important; }
+  .l-page .b-spoiler .content > .inner {
+    display: block !important;
+    margin-bottom: 4px;
+    padding: 12px 14px;
+    background: var(--fs-inset);
+    border: 1px solid var(--fs-border);
+    border-left: 3px solid var(--fs-fire);
+    border-radius: 0 var(--fs-radius) var(--fs-radius) var(--fs-radius);
+  }
+  .l-page .b-spoiler .content > .after { display: none !important; }
+
+  /* Жанры и темы: при наведении размер не меняется (стандарт менял отступы) */
+  .b-tag,
+  .b-tag[href]:hover,
+  .b-tag.active[href],
+  .b-tag[href]:last-child:hover,
+  .b-tag.genre-demographic {
+    margin: 2px 6px 2px 0 !important;
+    padding: 0 8px !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+    text-decoration: none !important;
+  }
+  .b-tag[href]:hover,
+  .b-tag.active[href] { background: var(--fs-raised) !important; }
+
+  /* Метки статусов скруглены; «N эпизод» в почте — без белой плашки */
+  .b-anime_status_tag { border-radius: 6px; }
+  .b-anime_status_tag.episode {
+    background: var(--fs-raised) !important;
+    border-color: var(--fs-border) !important;
+    color: var(--fs-text) !important;
+  }
+
+  /* Карточка тайтла внутри новостей и сообщений: с отступами, без «тени подсказки» */
+  .b-catalog-entry-embedded .b-catalog_entry-tooltip {
+    padding: 10px 14px 12px !important;
+    background: var(--fs-grad-surface) !important;
+    border: 1px solid var(--fs-border-soft) !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+  }
+  .b-catalog-entry-embedded .b-catalog_entry-tooltip .b-user_rate { margin-top: 4px; }
+
+  /* Подсказка тайтла: «Добавить в список» сразу под постером */
+  .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link):has(.b-user_rate) {
+    display: grid !important;
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+  }
+  .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link):has(.b-user_rate) > .entry-tooltip_container {
+    display: contents !important;
+  }
+  .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link):has(.b-user_rate) .image-link {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link):has(.b-user_rate) .entry-tooltip_container > .inner {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-bottom: 26px; /* место для рейтинга в углу */
+  }
+  .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link) > div:has(> .b-user_rate) {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 10px !important;
+  }
+  .tooltip-inner .b-catalog_entry-tooltip .b-user_rate .b-add_to_list { width: 100% !important; }
+
+  /* Переключатель языка описания [eng] → плашка «文 ENG» */
+  .l-page .b-lang_trigger {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 9px 1px 7px;
+    background: var(--fs-grad-surface);
+    border: 1px solid var(--fs-border);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 18px;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .l-page .b-lang_trigger::before {
+    content: "文" !important;
+    color: var(--fs-earth) !important;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .l-page .b-lang_trigger::after { content: none !important; }
+  .l-page .b-lang_trigger span { border: 0 !important; color: var(--fs-text-2) !important; }
+  .l-page .b-lang_trigger:hover { background: var(--fs-grad-raised); border-color: #4a5562; }
+  .l-page .b-lang_trigger:hover span { color: var(--fs-link-hover) !important; }
+}
+
+/* Шапка: поиск ровно по центру, слева разделы, справа иконки и профиль */
+@media (min-width: 1440px) {
+  .l-top_menu-v2 .global-search {
+    position: absolute !important;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(360px, calc(100% - 1040px), 760px) !important;
+    margin: 0 !important;
+  }
+  .l-top_menu-v2 > .menu-icon.forum { margin-left: auto !important; }
+  .l-top_menu-v2 > .menu-dropdown.profile { margin-left: 0 !important; }
+}
+
+
+/* ================================================================
+   13. ЧИТАЕМОСТЬ И ПОИСК (v2.3)
+   ================================================================ */
+@media {
+  /* Результаты поиска: без белых «шторок» сверху и снизу */
+  .l-top_menu-v2 .global-search .search-results::before,
+  .l-top_menu-v2 .global-search .search-results::after { display: none !important; }
+  /* Выбранная строка — тёплый янтарный отсвет вместо синего */
+  .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active,
+  .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:focus,
+  .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:hover,
+  .l-top_menu-v2 .global-search .search-results .nothing_found.active,
+  .l-top_menu-v2 .global-search .search-results .search-mode.active,
+  .l-top_menu-v2 .global-search .search-results .search-mode:focus,
+  .l-top_menu-v2 .global-search .search-results .search-mode:hover {
+    background: linear-gradient(90deg, rgba(210, 164, 90, 0.12), rgba(210, 164, 90, 0) 75%) !important;
+    border-top-color: var(--fs-border-soft) !important;
+  }
+  .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active::before,
+  .l-top_menu-v2 .global-search .search-results .search-mode.active::before,
+  .l-top_menu-v2 .global-search .search-results .search-mode:hover::before { background: var(--fs-earth) !important; }
+  .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active + *,
+  .l-top_menu-v2 .global-search .search-results .search-mode.active + * { border-top-color: var(--fs-border-soft) !important; }
+  .search-results .line .key { color: var(--fs-hint) !important; }
+  /* Названия в результатах поиска — нефрит, как все ссылки */
+  .search-results .b-link,
+  .search-results a.name,
+  .search-results .name a { color: var(--fs-link) !important; }
+  .search-results .b-db_entry-variant-list_item:hover .b-link,
+  .search-results .b-db_entry-variant-list_item.active .b-link { color: var(--fs-link-hover) !important; }
+
+  /* «← назад» перед именем: стрелка была почти чёрной, подпись — 10px */
+  .l-page header.head a.back::before { color: var(--fs-hint) !important; }
+  .l-page header.head a.back::after { font-size: 12px !important; color: var(--fs-text-2) !important; }
+  .l-page header.head a.back:hover::before,
+  .l-page header.head a.back:hover::after { color: var(--fs-link-hover) !important; }
+  .l-page header.head h1 a.misc { font-size: 12px !important; color: var(--fs-text-2) !important; }
+  .l-page header.head h1 a.misc:hover { color: var(--fs-link-hover) !important; }
+
+  /* Мелкие надписи: крупнее и светлее */
+  .l-page .b-breadcrumbs,
+  .l-page .b-breadcrumbs a span,
+  .l-page .b-options-floated,
+  .l-page .b-options-floated a,
+  .l-page .b-options-floated .action,
+  .l-page .b-stats_bar .stat_name a,
+  .l-page .b-stats_bar .stat_name .size,
+  .l-page .lifetime .times .time,
+  .l-page .misc.date,
+  .l-page span.misc,
+  .l-page .compatibility a,
+  .l-page .header > a.size {
+    font-size: 12.5px !important;
+  }
+  .l-page .b-options-floated .action,
+  .l-page .b-options-floated a { color: var(--fs-link) !important; border-bottom-color: transparent !important; }
+  .l-page .b-options-floated .action:hover,
+  .l-page .b-options-floated a:hover { color: var(--fs-link-hover) !important; }
+  .l-page .lifetime .times .time,
+  .l-page .misc.date,
+  .l-page span.misc { color: var(--fs-hint) !important; }
+  .l-page .line .x_label { color: var(--fs-hint) !important; }
+
+  /* Подписи «Аниме», «Сэйю» в подсказке персонажа */
+  .tooltip-inner .additional-images .title,
+  .additional-images .title {
+    color: var(--fs-text-2) !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* ================================================================
+   14. ПОЛЯ ОДНОГО ВИДА, ФИЛЬТРЫ, ПЛЕЕР (v2.4)
+   ================================================================ */
+@media {
+  /* Все поля, списки выбора и большие поля текста — одинаково скруглены */
+  .l-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]),
+  .l-page select,
+  .l-page textarea,
+  .l-page .ProseMirror,
+  .l-page .c-ms-control {
+    border-radius: 8px !important;
+  }
+  .l-page select {
+    background-color: var(--fs-deep) !important;
+    color: var(--fs-text) !important;
+  }
+  .l-page select option { background: var(--fs-page); color: var(--fs-text); }
+
+  /* Фильтры списка («Жанры», «Темы», «Издатель»…): тёмный выпадающий список */
+  .c-ms-title { color: var(--fs-text-2) !important; }
+  .c-ms-control {
+    background: var(--fs-grad-surface) !important;
+    border-color: var(--fs-border) !important;
+  }
+  .c-ms.is-filled .c-ms-control { border-color: var(--fs-wood-deep) !important; }
+  .c-ms-placeholder { color: var(--fs-hint) !important; }
+  .c-ms-caret { border-top-color: var(--fs-hint) !important; }
+  .c-ms-dropdown {
+    background: #262c35 !important;
+    border-color: var(--fs-border) !important;
+    border-radius: var(--fs-radius) !important;
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.9) !important;
+    overflow: hidden;
+  }
+  .l-page .c-ms-search {
+    background: var(--fs-deep) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--fs-border) !important;
+    border-radius: 0 !important;
+    color: var(--fs-text) !important;
+  }
+  .l-page .c-ms-option { color: var(--fs-text-2) !important; }
+  .l-page .c-ms-option:hover { background: var(--fs-raised) !important; color: var(--fs-link-hover) !important; }
+  .l-page .c-ms-option.is-on { color: var(--fs-link) !important; }
+  .l-page .c-ms-option.is-off { color: var(--fs-fire-soft) !important; }
+  .c-ms-option .c-ms-option-mark { border-color: #4a5562 !important; border-radius: 4px !important; }
+  .c-ms-option.is-on .c-ms-option-mark { background-color: var(--fs-wood-deep) !important; border-color: var(--fs-wood) !important; }
+  .c-ms-option.is-off .c-ms-option-mark { background-color: #7d3436 !important; border-color: var(--fs-fire-soft) !important; }
+  /* Выбранные темы — нефритовые плашки, исключённые — алые */
+  .c-ms-chip {
+    background: #2f4d46 !important;
+    color: #d8ebe6 !important;
+    border-radius: 6px !important;
+  }
+  .c-ms-chip.is-off { background: #7d3436 !important; color: #f6e2e1 !important; }
+  .c-ms-dropdown { scrollbar-color: #4a5562 transparent; }
+
+  /* Настройки плеера: подписи были почти чёрными */
+  .l-page .player-settings-body label { color: var(--fs-text) !important; }
+  .l-page .player-settings-body label:hover { color: var(--fs-heading) !important; }
+}
+@media {
+  /* Баннер «Смотреть онлайн»: вместо ярко-синего — алая лента в сумерках */
+  .l-page .b-watch_banner {
+    background: linear-gradient(135deg, #a5403f 0%, #7c2f32 50%, #3b2a33 100%) !important;
+    border: 1px solid #55303a !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.9) !important;
+  }
+  .l-page .b-watch_banner:hover {
+    background: linear-gradient(135deg, #b54a48 0%, #8a3538 50%, #45303a 100%) !important;
+  }
+  .l-page .b-watch_banner,
+  .l-page .b-watch_banner * { color: #f3e9e8 !important; }
+  .l-page .b-watch_banner__subtitle { color: rgba(243, 233, 232, 0.72) !important; }
+  .l-page .b-watch_banner__icon { background: rgba(243, 233, 232, 0.14) !important; }
+}
