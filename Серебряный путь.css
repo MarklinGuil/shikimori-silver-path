@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.11 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.12 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -741,36 +741,37 @@
 
 /* ================================================================
    6. ПОЛЯ ВВОДА, РЕДАКТОРЫ, ФИЛЬТРЫ
+   Всё и на странице (.l-page), и в окнах (.b-modal) — например, «Сообщить об ошибке»
    ================================================================ */
 @media {
-  .l-page input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-  .l-page textarea,
-  .l-page select,
-  .l-page .ProseMirror,
-  .l-page .b-shiki_editor textarea {
+  :is(.l-page, .b-modal) input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  :is(.l-page, .b-modal) textarea,
+  :is(.l-page, .b-modal) select,
+  :is(.l-page, .b-modal) .ProseMirror,
+  :is(.l-page, .b-modal) .b-shiki_editor textarea {
     background: var(--fs-deep) !important;
     border: 1px solid var(--fs-border) !important;
     color: var(--fs-text) !important;
   }
   /* Кнопки отправки («Написать», «Сохранить») — алая лента */
-  .l-page input[type="submit"],
-  .l-page .btn-submit,
-  .l-page .btn-primary {
+  :is(.l-page, .b-modal) input[type="submit"],
+  :is(.l-page, .b-modal) .btn-submit,
+  :is(.l-page, .b-modal) .btn-primary {
     background: var(--fs-grad-button) !important;
     color: #fbf3f2 !important;
     border: 0 !important;
   }
-  .l-page input[type="submit"]:hover,
-  .l-page .btn-submit:hover,
-  .l-page .btn-primary:hover { background: var(--fs-grad-button-hover) !important; }
+  :is(.l-page, .b-modal) input[type="submit"]:hover,
+  :is(.l-page, .b-modal) .btn-submit:hover,
+  :is(.l-page, .b-modal) .btn-primary:hover { background: var(--fs-grad-button-hover) !important; }
   input::placeholder,
   textarea::placeholder { color: var(--fs-muted); }
-  .l-page input:focus,
-  .l-page textarea:focus,
-  .l-page select:focus { border-color: var(--fs-water) !important; }
+  :is(.l-page, .b-modal) input:focus,
+  :is(.l-page, .b-modal) textarea:focus,
+  :is(.l-page, .b-modal) select:focus { border-color: var(--fs-water) !important; }
   input[type="checkbox"],
   input[type="radio"] { accent-color: var(--fs-wood-deep); }
-  .l-page select option { background: var(--fs-raised); color: var(--fs-text); }
+  :is(.l-page, .b-modal) select option { background: var(--fs-raised); color: var(--fs-text); }
 
   /* Панель кнопок редактора и поле под ней — одно целое: общая рамка,
      сверху скругляется панель, снизу — поле, на стыке прямой угол */
@@ -780,43 +781,43 @@
     border-color: var(--fs-border) !important;
     border-radius: var(--fs-r) var(--fs-r) 0 0;
   }
-  .l-page .b-shiki_editor-v2 .menubar {
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 .menubar {
     border: 1px solid var(--fs-border) !important;
     border-bottom: 1px solid var(--fs-border-soft) !important;
   }
-  .l-page .b-shiki_editor-v2 .menubar + .editor-container :is(.ProseMirror, textarea) {
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 .menubar + .editor-container :is(.ProseMirror, textarea) {
     border-top: 0 !important;
     border-radius: 0 0 var(--fs-r) var(--fs-r) !important;
   }
-  .l-page .menubar button,
-  .l-page .menubar .icon { color: var(--fs-text-2) !important; }
-  .l-page .menubar button:hover { color: var(--fs-link-hover) !important; }
-  .l-page .menubar button.is-disabled,
-  .l-page .menubar button:disabled { color: var(--fs-muted) !important; opacity: 0.6; }
+  :is(.l-page, .b-modal) .menubar button,
+  :is(.l-page, .b-modal) .menubar .icon { color: var(--fs-text-2) !important; }
+  :is(.l-page, .b-modal) .menubar button:hover { color: var(--fs-link-hover) !important; }
+  :is(.l-page, .b-modal) .menubar button.is-disabled,
+  :is(.l-page, .b-modal) .menubar button:disabled { color: var(--fs-muted) !important; opacity: 0.6; }
   /* «Код» и «Предпросмотр»: включённая кнопка у сайта ярко-синяя, надпись на ней не читалась.
      Теперь — светлая плашка с нефритовой надписью, как выбранный фильтр */
-  .l-page .menubar button.is-active {
+  :is(.l-page, .b-modal) .menubar button.is-active {
     background: var(--fs-grad-raised) !important;
     color: var(--fs-wood-deep) !important;
     border-radius: var(--fs-r);
     box-shadow: inset 0 0 0 1px var(--fs-border);
   }
-  .l-page .menubar button.is-active span { color: inherit !important; }
-  .l-page .menubar .menu_group-controls { padding-right: 4px; }   /* плашка не липнет к краю панели */
+  :is(.l-page, .b-modal) .menubar button.is-active span { color: inherit !important; }
+  :is(.l-page, .b-modal) .menubar .menu_group-controls { padding-right: 4px; }   /* плашка не липнет к краю панели */
   /* Поле в режиме «Код»: тянулось вбок за край страницы, а фокус рисовал рамку только вокруг поля,
      без панели. Теперь тянется только вниз, а при фокусе темнеет рамка всего редактора */
-  .l-page .b-shiki_editor-v2 .editor-container textarea {
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 .editor-container textarea {
     resize: vertical !important;
     max-width: 100% !important;
   }
-  .l-page .b-shiki_editor-v2 .editor-container :is(.ProseMirror, textarea):focus { outline: none !important; }
-  .l-page .b-shiki_editor-v2 :focus-within > .menubar,
-  .l-page .b-shiki_editor-v2 :focus-within > .menubar + .editor-container :is(.ProseMirror, textarea, .preview) {
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 .editor-container :is(.ProseMirror, textarea):focus { outline: none !important; }
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 :focus-within > .menubar,
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 :focus-within > .menubar + .editor-container :is(.ProseMirror, textarea, .preview) {
     border-color: var(--fs-water) !important;
   }
-  .l-page .b-shiki_editor-v2 :focus-within > .menubar { border-bottom-color: var(--fs-border-soft) !important; }
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 :focus-within > .menubar { border-bottom-color: var(--fs-border-soft) !important; }
   /* Предпросмотр: у сайта без фона и рамки — текст висел прямо на странице. Теперь он в том же поле */
-  .l-page .b-shiki_editor-v2 .menubar + .editor-container > .preview {
+  :is(.l-page, .b-modal) .b-shiki_editor-v2 .menubar + .editor-container > .preview {
     box-sizing: border-box;
     padding: 4px 7px !important;
     background: var(--fs-deep) !important;
@@ -829,9 +830,9 @@
      и его не видно даже на скриншоте. Где браузер это умеет (Chrome и Brave 135+), список
      рисуется как остальные выпадашки стиля */
   @supports selector(::picker(select)) {
-    .l-page select,
-    .l-page select::picker(select) { appearance: base-select; }
-    .l-page select::picker(select) {
+    :is(.l-page, .b-modal) select,
+    :is(.l-page, .b-modal) select::picker(select) { appearance: base-select; }
+    :is(.l-page, .b-modal) select::picker(select) {
       margin-top: 4px;
       padding: 4px 0;
       background: var(--fs-raised);
@@ -839,18 +840,18 @@
       border-radius: var(--fs-r);
       box-shadow: var(--fs-shadow);
     }
-    .l-page select option {
+    :is(.l-page, .b-modal) select option {
       padding: 7px 12px;
       background: transparent;
       color: var(--fs-text);
     }
-    .l-page select option + option { border-top: 1px solid var(--fs-border-soft); }
-    .l-page select option:hover,
-    .l-page select option:focus-visible { background: var(--fs-surface); color: var(--fs-link-hover); outline: none; }
-    .l-page select option:checked { color: var(--fs-wood-deep); font-weight: 700; }
-    .l-page select option::checkmark { display: none; }
+    :is(.l-page, .b-modal) select option + option { border-top: 1px solid var(--fs-border-soft); }
+    :is(.l-page, .b-modal) select option:hover,
+    :is(.l-page, .b-modal) select option:focus-visible { background: var(--fs-surface); color: var(--fs-link-hover); outline: none; }
+    :is(.l-page, .b-modal) select option:checked { color: var(--fs-wood-deep); font-weight: 700; }
+    :is(.l-page, .b-modal) select option::checkmark { display: none; }
     /* Стрелка — такой же маленький треугольник, как у соседнего списка «Тип» */
-    .l-page select::picker-icon {
+    :is(.l-page, .b-modal) select::picker-icon {
       content: "";
       width: 0;
       height: 0;
@@ -892,17 +893,17 @@
     overflow: hidden;
     scrollbar-color: #a9b4c0 transparent;
   }
-  .l-page .c-ms-search {
+  :is(.l-page, .b-modal) .c-ms-search {
     background: var(--fs-deep) !important;
     border: 0 !important;
     border-bottom: 1px solid var(--fs-border) !important;
     border-radius: 0 !important;
     color: var(--fs-text) !important;
   }
-  .l-page .c-ms-option { color: var(--fs-text-2) !important; }
-  .l-page .c-ms-option:hover { background: var(--fs-surface) !important; color: var(--fs-link-hover) !important; }
-  .l-page .c-ms-option.is-on { color: var(--fs-link) !important; }
-  .l-page .c-ms-option.is-off { color: var(--fs-fire) !important; }
+  :is(.l-page, .b-modal) .c-ms-option { color: var(--fs-text-2) !important; }
+  :is(.l-page, .b-modal) .c-ms-option:hover { background: var(--fs-surface) !important; color: var(--fs-link-hover) !important; }
+  :is(.l-page, .b-modal) .c-ms-option.is-on { color: var(--fs-link) !important; }
+  :is(.l-page, .b-modal) .c-ms-option.is-off { color: var(--fs-fire) !important; }
   .c-ms-option .c-ms-option-mark { border-color: #a9b4c0 !important; border-radius: 4px !important; }
   .c-ms-option.is-on .c-ms-option-mark { background-color: var(--fs-wood-deep) !important; border-color: var(--fs-wood-deep) !important; }
   .c-ms-option.is-off .c-ms-option-mark { background-color: var(--fs-fire) !important; border-color: var(--fs-fire) !important; }
@@ -951,6 +952,9 @@
        anchor-scope: у каждого списка свой якорь, а не последний на странице */
     .b-db_entry-variant-list_item .b-add_to_list { anchor-scope: --fs-status; }
     .b-db_entry-variant-list_item .b-add_to_list .trigger { anchor-name: --fs-status; }
+    /* Без анимации высоты: пока список сворачивался, сайт уже снимал .expanded, блоки вокруг снова
+       обрезали его — и под «Связанным» на миг мелькала обрезанная верхушка списка */
+    .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .expanded-options { transition: none !important; }
     .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .expanded-options {
       position: absolute !important;
       position-anchor: --fs-status;
