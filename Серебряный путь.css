@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.4 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.10 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -70,9 +70,6 @@
   --fs-r: 8px;              /* теги, кнопки, поля, картинки, небольшие плашки */
   --fs-radius: 12px;        /* подсказки, карточки, выпадающие окна, спойлеры */
   --fs-radius-big: 16px;    /* сама страница */
-
-  /* --- Снегопад на фоне: 1 — включён, 0 — выключен --- */
-  --fs-snow: 1;
 
   /* --- Обложка профиля «Привал на снежном перевале» (рисунок из градиентов).
          Своя картинка: замени весь блок на  --fs-cover: url(ССЫЛКА) center / cover; --- */
@@ -152,9 +149,20 @@
   }
 
   /* Фон вокруг страницы — абстрактный лайн-арт: тонкие кольца, как круги ци на воде,
-     алые ленты-дуги, янтарная нить, сетка точек, лунный свет и отсвет костра */
+     алые ленты-дуги, янтарная нить, сетка точек, лунный свет и отсвет костра.
+     Нарисован на отдельном неподвижном слое (body::before), а не через
+     background-attachment: fixed — иначе Chrome перерисовывает его при каждой прокрутке */
   body {
     color: var(--fs-text);
+    background: transparent !important;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;   /* свой слой: прокрутка его не перерисовывает */
     background:
       /* кольца из правого верхнего угла (одна янтарная) */
       radial-gradient(circle at 104% 4%, transparent 299px, rgba(200, 212, 226, 0.16) 300px 301px, transparent 302px 369px, rgba(200, 212, 226, 0.12) 370px 371px, transparent 372px 449px, rgba(210, 164, 90, 0.20) 450px 451px, transparent 452px 539px, rgba(200, 212, 226, 0.09) 540px 541px, transparent 542px 649px, rgba(200, 212, 226, 0.06) 650px 651px, transparent 652px),
@@ -171,8 +179,7 @@
       radial-gradient(900px 500px at 92% 60%, rgba(95, 127, 159, 0.08), transparent 70%),
       /* отсвет костра снизу */
       radial-gradient(1300px 600px at 50% 115%, rgba(220, 130, 70, 0.12), transparent 65%),
-      var(--fs-night) !important;
-    background-attachment: fixed !important;
+      var(--fs-night);
   }
 
   ::selection {
@@ -374,8 +381,10 @@
   }
 
   /* «← назад» перед именем и «к аниме» */
-  .l-page header.head a.back::before { color: var(--fs-hint) !important; }
-  .l-page header.head a.back::after { font-size: 12px !important; color: var(--fs-text-2) !important; }
+  /* Подпись 12px не влезала в стандартные 40px и липла к имени — шире, стрелка и подпись по центру */
+  .l-page header.head a.back { width: 52px !important; margin-right: 6px; }
+  .l-page header.head a.back::before { color: var(--fs-hint) !important; left: 0 !important; width: 100%; text-align: center; }
+  .l-page header.head a.back::after { font-size: 12px !important; color: var(--fs-text-2) !important; left: 0; width: 100%; text-align: center; margin: -9px 0 0 !important; }
   .l-page header.head a.back:hover::before,
   .l-page header.head a.back:hover::after { color: var(--fs-link-hover) !important; }
   .l-page header.head h1 a.misc { font-size: 12px !important; color: var(--fs-text-2) !important; }
@@ -763,12 +772,21 @@
   input[type="radio"] { accent-color: var(--fs-wood-deep); }
   .l-page select option { background: var(--fs-raised); color: var(--fs-text); }
 
-  /* Панель кнопок редактора */
+  /* Панель кнопок редактора и поле под ней — одно целое: общая рамка,
+     сверху скругляется панель, снизу — поле, на стыке прямой угол */
   .menubar,
   .b-shiki_editor .buttons {
     background: var(--fs-surface) !important;
     border-color: var(--fs-border) !important;
     border-radius: var(--fs-r) var(--fs-r) 0 0;
+  }
+  .l-page .b-shiki_editor-v2 .menubar {
+    border: 1px solid var(--fs-border) !important;
+    border-bottom: 1px solid var(--fs-border-soft) !important;
+  }
+  .l-page .b-shiki_editor-v2 .menubar + .editor-container :is(.ProseMirror, textarea) {
+    border-top: 0 !important;
+    border-radius: 0 0 var(--fs-r) var(--fs-r) !important;
   }
   .l-page .menubar button,
   .l-page .menubar .icon { color: var(--fs-text-2) !important; }
@@ -847,7 +865,32 @@
     overflow: hidden;
     max-width: 227px;   /* как у кнопки и пунктов у сайта — панель не шире кнопки */
   }
-  .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .expanded-options { max-width: 180px; }
+  /* В «Связанном» блок .info обрезает всё за своими краями, а список прижат к его левому краю —
+     тень срезалась бы при любом запасе. Там без тени: только рамка */
+  .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .expanded-options {
+    max-width: 180px;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+  }
+  /* Свёрнутое «Связанное» (высота 210px, всё ниже обрезано) прятало низ раскрытого списка.
+     Где браузер умеет привязку к якорю (Chrome, Brave, Edge), раскрытый список выводится
+     поверх обрезки прямо под кнопкой — и тень ему можно вернуть. В остальных — как выше */
+  @supports (anchor-name: --a) {
+    .b-db_entry-variant-list_item .b-add_to_list.expanded .trigger { anchor-name: --fs-status; }
+    .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list.expanded .expanded-options {
+      position: absolute !important;
+      position-anchor: --fs-status;
+      top: anchor(bottom);
+      left: anchor(left);
+      width: anchor-size(width);
+      max-width: none;
+      z-index: 50;
+      box-shadow: var(--fs-shadow) !important;
+    }
+    /* Список держится за блок вне обрезки: промежуточные блоки на это время не позиционированы */
+    .b-db_entry-variant-list_item .b-user_rate:has(.b-add_to_list.expanded),
+    .cc:has(> .b-db_entry-variant-list_item .b-add_to_list.expanded) { position: static !important; }
+  }
   .b-add_to_list .expanded-options .option {
     background: transparent !important;
     border: 0 !important;
@@ -863,6 +906,8 @@
     box-shadow: none !important;
   }
   .b-add_to_list .expanded-options .option:hover { background: var(--fs-surface) !important; color: var(--fs-link-hover) !important; }
+  .b-add_to_list .option:hover,
+  .b-add_to_list .option:hover * { text-decoration: none !important; }
   .b-add_to_list .expanded-options .option.remove-trigger { color: var(--fs-fire) !important; }
   .b-add_to_list .trigger-arrow,
   .b-add_to_list .edit-trigger { color: inherit !important; opacity: 0.75; }
@@ -922,9 +967,19 @@
   /* Фильтры отзывов */
   .navigation-node { background: var(--fs-grad-surface) !important; border-color: var(--fs-border) !important; color: var(--fs-text-2) !important; }
   .navigation-node.is-active { background: var(--fs-grad-raised) !important; border-color: var(--fs-water) !important; color: var(--fs-heading) !important; }
-  .navigation-node-positive { border-left-color: var(--fs-wood) !important; }
-  .navigation-node-neutral  { border-left-color: var(--fs-water) !important; }
-  .navigation-node-negative { border-left-color: var(--fs-fire-soft) !important; }
+  /* У сайта слева толстая (5px) цветная рамка — на скруглении она выгибалась скобкой «(».
+     Рамка теперь тонкая и одинаковая со всех сторон. Смайликов нет — только текст,
+     цвет мнения — у самого текста */
+  .b-reviews_navigation .navigation-node {
+    border-width: 1px !important;
+    border-style: solid !important;
+  }
+  .b-reviews_navigation .navigation-node .label::before { display: none !important; }
+  .b-reviews_navigation .navigation-node-positive .label { color: var(--fs-wood-deep) !important; }
+  .b-reviews_navigation .navigation-node-neutral .label  { color: var(--fs-water-deep) !important; }
+  .b-reviews_navigation .navigation-node-negative .label { color: #8a2f2d !important; }
+  .b-reviews_navigation .navigation-node.is-empty:not(.is-active) .label { opacity: 0.5; }
+  .b-reviews_navigation .navigation-node .label span { color: inherit !important; }
   .review-info .opinion.positive { background: #d3e6e0 !important; color: #1f5a4f !important; }
   .review-info .opinion.neutral  { background: #d6e1ee !important; color: #2c4a6b !important; }
   .review-info .opinion.negative { background: #f0d9d7 !important; color: #8a2f2d !important; }
@@ -1486,12 +1541,14 @@
    13. ЛАЙН-АРТ ВОКРУГ СТРАНИЦЫ: круги ци, расходящиеся из левого нижнего угла
    ================================================================ */
 @media (min-width: 1024px) {
-  body::before {
+  /* Поверх основного фона (body::before), но под страницей. Свой слой — без перерисовки при прокрутке */
+  body::after {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
+    will-change: transform;
     background:
       repeating-radial-gradient(circle at 0 100%, transparent 0 41px, rgba(200, 212, 226, 0.10) 41px 42px),
       repeating-linear-gradient(135deg, transparent 0 90px, rgba(200, 212, 226, 0.035) 90px 91px);
@@ -1500,29 +1557,168 @@
   }
 }
 
-/* Тихий снег за страницей (отключается, если в системе включено «уменьшить движение») */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image:
-      radial-gradient(1.6px 1.6px at 20px 30px, rgba(223, 228, 234, 0.9) 99%, transparent),
-      radial-gradient(1.2px 1.2px at 140px 110px, rgba(223, 228, 234, 0.7) 99%, transparent),
-      radial-gradient(2px 2px at 90px 200px, rgba(223, 228, 234, 0.8) 99%, transparent),
-      radial-gradient(1.3px 1.3px at 230px 260px, rgba(223, 228, 234, 0.6) 99%, transparent),
-      radial-gradient(1.7px 1.7px at 260px 60px, rgba(223, 228, 234, 0.8) 99%, transparent);
-    background-size: 300px 300px;
-    opacity: calc(var(--fs-snow) * 0.35);
-    pointer-events: none;
-    z-index: 0;
-    animation: fs-snow 40s linear infinite;
+
+/* ================================================================
+   14. ТЕЛЕФОН И ПЛАНШЕТ (до 1023px)
+   ================================================================ */
+@media screen and (max-width: 1023px) {
+  /* Меню «Действия» (≡) у комментариев, отзывов и новостей.
+     Сайт сдвигал весь комментарий на 250px влево, а пункты висели справа без фона
+     и наезжали на заголовки. Теперь комментарий на месте, а пункты — в окошке под ≡ */
+  .l-page :is(.b-comment, .b-topic, .b-message, .b-dialog).aside-expanded {
+    position: relative;
+    z-index: 40;   /* выше «липкой» панели редактора (у неё 30) — окошко не уходит под неё */
+    overflow: visible !important;
   }
-  @keyframes fs-snow {
-    from { background-position: 0 0; }
-    to   { background-position: 60px 600px; }
+  .l-page :is(.b-comment, .b-topic, .b-message, .b-dialog).aside-expanded > .inner {
+    margin-left: 0 !important;
   }
+  .l-page :is(.b-comment, .b-topic, .b-message, .b-dialog).aside-expanded > .inner > aside.buttons {
+    position: absolute !important;
+    top: 30px;
+    right: 0;
+    z-index: 30;
+    float: none !important;
+    width: auto !important;
+    min-width: 190px;
+    margin: 0 !important;
+    padding: 6px !important;
+    background: var(--fs-grad-raised) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-radius: var(--fs-radius) !important;
+    box-shadow: var(--fs-shadow) !important;
+  }
+  .l-page .aside-expanded > .inner > aside.buttons [class^="item-"] {
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    border-radius: var(--fs-r);
+    color: var(--fs-text-2) !important;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .l-page .aside-expanded > .inner > aside.buttons [class^="item-"]::before {
+    color: var(--fs-hint) !important;
+  }
+  .l-page .aside-expanded > .inner > aside.buttons [class^="item-"]:active {
+    background: var(--fs-surface);
+    color: var(--fs-link-hover) !important;
+  }
+  .l-page .aside-expanded > .inner > aside.buttons :is(.item-delete, .item-delete-confirm, .item-ban, .item-abuse),
+  .l-page .aside-expanded > .inner > aside.buttons :is(.item-delete, .item-delete-confirm, .item-ban, .item-abuse)::before {
+    color: var(--fs-fire) !important;
+  }
+  .l-page .aside-expanded .item-mobile { color: var(--fs-link-hover) !important; }
+  /* У отзывов ≡ сидел на верхней рамке шапки-плашки (top: -7px) — переносим внутрь шапки */
+  .l-page .b-review-topic > .inner > .item-mobile {
+    top: 8px !important;
+    right: 8px !important;
+  }
+  .l-page .b-review-topic.aside-expanded > .inner > aside.buttons { top: 44px; right: 4px; }
+
+  /* Боковое «меню» страницы (аватар, графики): сайт выдвигает его справа, а фона не было —
+     оно сливалось с уехавшей влево страницей. Теперь это выдвижная панель (фон и рамка, без тени) */
+  .l-page .menu-slide-outer .l-menu {
+    box-sizing: border-box;
+    padding: 14px 12px;
+    background: var(--fs-grad-surface);
+    border: 1px solid var(--fs-border-soft);
+    border-radius: var(--fs-radius);
+  }
+  /* Ярлычок «меню» у правого края — в цветах страницы */
+  .l-page .menu-toggler .toggler {
+    background: var(--fs-grad-raised) !important;
+    border: 1px solid var(--fs-border) !important;
+    box-shadow: var(--fs-shadow);
+  }
+  .l-page .menu-toggler .toggler::before {
+    font-family: var(--font-main) !important;
+    font-weight: 700;
+    color: var(--fs-text-2);
+  }
+  .l-page .menu-toggler .toggler::after { color: var(--fs-hint) !important; }
+  /* Ярлычок закрывал конец заголовка и ссылки статусов — место под него справа */
+  .l-page:has(.menu-toggler) header.head,
+  .l-page:has(.menu-toggler) .l-content > .b-options-floated:first-child { padding-right: 36px; }
+
+  /* Поиск в шапке: полоса под полем — как шапка, без серой плашки и двойной рамки */
+  .l-top_menu-v2.is-search-mobile .global-search { background: var(--fs-menu) !important; }
+  .l-top_menu-v2 .global-search input:focus-visible {
+    outline: none !important;
+    border-color: rgba(210, 164, 90, 0.55) !important;
+  }
+  .l-top_menu-v2.is-search-mobile .menu-icon.search {
+    background: rgba(223, 228, 234, 0.07) !important;
+    border-radius: 10px;
+  }
+  /* Значки шапки выравнивались по высоте 46px, а кнопки у нас 36px — лупа сидела ниже аватара */
+  .l-top_menu-v2 > .menu-icon::before { line-height: 34px !important; }
+  /* Список «Аниме / Манга / Ранобэ…» вплотную к полю: у сайта отступ 19px, общий 4px его заменил.
+     Теперь 6px ниже поля и той же ширины, что поле */
+  .l-top_menu-v2.is-search-mobile .global-search .search-results {
+    margin-top: 11px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+  }
+  /* Фильтры отзывов: на узком экране сайт прятал у неактивных текст и оставлял смайлик.
+     Смайликов больше нет, поэтому текст виден у всех, фильтры переносятся на вторую строку */
+  .b-reviews_navigation .navigation-container {
+    flex-wrap: wrap !important;
+    gap: 6px;
+    height: auto !important;   /* у сайта высота 30px — вторая строка пряталась под отзывом */
+    margin-bottom: 10px !important;
+  }
+  .b-reviews_navigation .navigation-node:not(.is-active) .label span { display: inline !important; }
+  .b-reviews_navigation .navigation-node {
+    flex-shrink: 0 !important;   /* не сжиматься с многоточием, а уходить на новую строку */
+    font-size: 13px !important;
+    padding: 2px 9px !important;
+  }
+
+  /* Иконки справа от постера (комментарий, отзыв, рецензия, избранное, правка): у сайта голые значки 30px
+     посередине колонки 141px — далеко от постера. Теперь кнопки-плашки 42px, прижаты к постеру */
+  .l-page .c-actions .b-subposter-actions {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 8px;
+    height: auto !important;
+  }
+  .l-page .b-subposter-actions .b-subposter-action {
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--fs-grad-surface) !important;
+    border: 1px solid var(--fs-border) !important;
+    border-radius: var(--fs-r) !important;
+    color: var(--fs-text-2) !important;
+  }
+  .l-page .b-subposter-actions .b-subposter-action::before {
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+  }
+  .l-page .b-subposter-actions .b-subposter-action:active {
+    background: var(--fs-grad-raised) !important;
+    color: var(--fs-link-hover) !important;
+  }
+  /* Уже в избранном — янтарная плашка */
+  .l-page .b-subposter-actions .b-subposter-action.fav-remove {
+    background: #f1e3cc !important;
+    border-color: #d9be8f !important;
+    color: var(--fs-earth) !important;
+  }
+
+  /* Кнопка ≡ в шапке: подсветка не обрезается краем экрана */
+  .l-top_menu-v2 > .menu-icon.trigger { margin-left: 4px !important; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
