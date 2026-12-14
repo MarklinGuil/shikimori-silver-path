@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.16 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.17 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -1845,26 +1845,29 @@
     padding: 2px 9px !important;
   }
 
-  /* Иконки справа от постера (комментарий, отзыв, рецензия, избранное, правка): у сайта голые значки 30px
-     посередине колонки 141px — далеко от постера. Теперь это те же значки без плашек, в столбик у края
-     постера, ровно по его высоте: первый — вровень с верхом постера, последний — с низом */
+  /* Иконки у постера (комментарий, отзыв, рецензия, избранное, правка) — всегда ровным рядом под постером,
+     как на компьютере. У сайта на телефоне они столбиком справа, а на 481–1023px — столбиком под постером.
+     Значки без плашек, 36px — под палец */
+  .l-page .b-db_entry .c-image .c-actions { height: auto !important; margin: 8px 0 0 !important; }
+  /* Постер у сайта 225px и на 481–1023px стоит по центру колонки — ряд той же ширины и тоже по центру */
+  .l-page .b-db_entry .c-image .c-actions .b-subposter-actions { max-width: 225px; margin: 0 auto !important; }
   .l-page .c-actions .b-subposter-actions {
     box-sizing: border-box;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    justify-content: space-between !important;
-    height: 100% !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    height: auto !important;
     padding: 0 !important;
   }
   .l-page .b-subposter-actions .b-subposter-action {
     box-sizing: border-box;
     display: flex !important;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     width: 36px !important;
     height: 36px !important;
     margin: 0 !important;
-    padding: 0 0 0 4px !important;
+    padding: 0 !important;
     background: none !important;
     border: 0 !important;
     color: var(--fs-text-2) !important;
@@ -1883,22 +1886,23 @@
   .l-top_menu-v2 > .menu-icon.trigger { margin-left: 4px !important; }
 }
 
-/* Узкий телефон (до 480px — дальше у сайта своя раскладка: постер по центру, иконки под ним).
-   Справа от постера колонка иконок была 141px, а сами значки 36px — пустое место отдано постеру:
-   он растягивается до края колонки значков (не шире 340px), кнопка статуса — по ширине постера.
+/* Узкий телефон (до 480px — дальше у сайта своя раскладка: постер колонкой слева от сведений).
+   Сайт ставил постер 225px и колонку иконок справа — теперь постер во всю ширину (не шире 400px),
+   иконки рядом под ним, кнопка статуса — по ширине постера.
    У сайта есть постер 2x (450px) — на телефонах с плотным экраном он и грузится, так что не мылится */
 @media screen and (max-width: 480px) {
-  .l-page .b-db_entry .c-image > .cc { justify-content: flex-start; }
-  .l-page .b-db_entry .c-image .c-poster {
-    flex: 0 1 auto !important;
-    width: calc(100% - 46px) !important;   /* 36px значки + 10px зазор */
-    max-width: 340px;
+  .l-page .b-db_entry .c-image > .cc { flex-direction: column !important; align-items: stretch !important; }
+  .l-page .b-db_entry .c-image .c-poster,
+  .l-page .b-db_entry .c-image .c-actions,
+  .l-page .b-db_entry .c-image > .b-user_rate {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 400px !important;
   }
+  .l-page .b-db_entry .c-image .c-actions .b-subposter-actions { max-width: none; }
   .l-page .b-db_entry .c-image .c-poster .b-db_entry-poster,
   .l-page .b-db_entry .c-image .c-poster picture,
   .l-page .b-db_entry .c-image .c-poster img { width: 100% !important; height: auto !important; }
-  .l-page .b-db_entry .c-image .c-actions { flex: 0 0 36px !important; width: 36px !important; }
-  .l-page .b-db_entry .c-image > .b-user_rate { width: calc(100% - 46px) !important; max-width: 340px !important; }
   .l-page .b-db_entry .c-image > .b-user_rate .b-add_to_list,
   .l-page .b-db_entry .c-image > .b-user_rate .b-add_to_list .trigger,
   .l-page .b-db_entry .c-image > .b-user_rate .b-add_to_list .expanded-options {
