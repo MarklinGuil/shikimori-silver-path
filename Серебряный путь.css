@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.12 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.13 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -1454,14 +1454,47 @@
   }
   .tooltip-inner .b-catalog_entry-tooltip .b-user_rate .b-add_to_list { width: 100% !important; }
 
-  /* Карточка тайтла внутри новостей и почты: с отступами, без «тени подсказки» */
-  .b-catalog-entry-embedded .b-catalog_entry-tooltip {
-    padding: 10px 14px 12px !important;
+  /* Карточка тайтла внутри новостей и почты: одна плашка, постер и сведения внутри.
+     Ширина — по содержимому: сведения не растягиваются на всю строку */
+  .b-catalog-entry-embedded > .b-catalog_entry {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 18px;
+    width: fit-content !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px !important;
     background: var(--fs-grad-surface) !important;
     border: 1px solid var(--fs-border-soft) !important;
+    border-radius: var(--fs-radius) !important;
+    box-shadow: var(--fs-shadow);
+  }
+  .b-catalog-entry-embedded > .b-catalog_entry::after { content: none !important; } /* clearfix стал лишним пунктом во flex */
+  .b-catalog-entry-embedded > .b-catalog_entry > .cover { float: none !important; flex: none; margin: 0 !important; padding: 0 !important; }
+  /* У сайта ширина сведений в процентах — во flex она давала пустую полосу справа */
+  .b-catalog-entry-embedded > .b-catalog_entry > .content { margin: 0 !important; min-width: 0; width: auto !important; max-width: 340px; }
+  /* Внутренняя «подсказка» без своей рамки и фона: плашка одна */
+  .b-catalog-entry-embedded > .b-catalog_entry .b-catalog_entry-tooltip {
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
   }
   .b-catalog-entry-embedded .b-catalog_entry-tooltip .b-user_rate { margin-top: 4px; }
+  /* Список статусов парит поверх соседей, а не растягивает карточку.
+     Тело сообщения обрезало всё за краями (overflow: hidden) — у сообщений с карточкой
+     вместо обрезки flow-root: обтекание по-прежнему замкнуто внутри, но список виден целиком */
+  .b-message .body:has(.b-catalog-entry-embedded) { overflow: visible !important; display: flow-root; }
+  .b-catalog-entry-embedded .b-add_to_list { position: relative; }
+  .b-catalog-entry-embedded .b-add_to_list .expanded-options {
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-width: none;
+    z-index: 50;
+  }
 
   /* Переключатель языка описания [eng] → плашка «文 ENG» */
   .l-page .b-lang_trigger {
