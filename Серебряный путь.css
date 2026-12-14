@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.14 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.15 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -1012,7 +1012,8 @@
   .bar.horizontal .bar.s1, .bar-container .bar.s1, .bar.simple .bar.s1 { background: linear-gradient(90deg, #5e7b98, #7b97b2) !important; }
   .bar.horizontal .bar.s2, .bar-container .bar.s2, .bar.simple .bar.s2 { background: linear-gradient(90deg, #7590aa, #8fa8bf) !important; }
   .bar.horizontal .bar.s3, .bar-container .bar.s3, .bar.simple .bar.s3 { background: linear-gradient(90deg, #8ea5bb, #a8bacb) !important; }
-  .bar-container .bar { border-radius: 0 4px 4px 0; }
+  /* Скруглены с обеих сторон: прямой левый край выглядел прилипшим к краю панели (особенно в выдвижном «меню») */
+  .bar-container .bar { border-radius: 4px; }
 
   /* График активности — столбики светлеют кверху, как дымка */
   .bar.vertical .line .bar.s0, .bar.simple.vertical .bar.s0 { background: linear-gradient(180deg, #7f9cb8, #4f6d8b) !important; }
