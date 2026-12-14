@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.13 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.14 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -977,11 +977,15 @@
     color: var(--fs-text-2) !important;
   }
   .b-add_to_list .expanded-options .option:first-child { border-top: 0 !important; }
-  /* Свёрнутый список сайт оставляет с height: 0 — прячем его рамку и тень, иначе видна полоска */
+  /* Свёрнутый список сайт оставляет с height: 0 — прячем его рамку и тень, иначе видна полоска.
+     height: 0 сайт ставит в начале сворачивания, а высота ещё 0.3 с плавно уменьшается — поэтому рамка,
+     тень и отступ уходят с задержкой 0.3 с, когда список уже закрыт: иначе он терял тень и прилипал к кнопке.
+     При раскрытии правило перестаёт действовать, и всё возвращается сразу */
   .b-add_to_list .expanded-options[style*="height: 0"] {
     margin-top: 0 !important;
     border-width: 0 !important;
     box-shadow: none !important;
+    transition: height 0.3s ease, margin-top 0s 0.3s, border-width 0s 0.3s, box-shadow 0s 0.3s !important;
   }
   .b-add_to_list .expanded-options .option:hover { background: var(--fs-surface) !important; color: var(--fs-link-hover) !important; }
   .b-add_to_list .option:hover,
@@ -1883,4 +1887,6 @@
     transition: none !important;
     animation: none !important;
   }
+  /* у этого правила своя задержка и селектор сильнее — выключаем отдельно */
+  .b-add_to_list .expanded-options[style*="height: 0"] { transition: none !important; }
 }
