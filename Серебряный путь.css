@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.18 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.19 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -773,6 +773,13 @@
   :is(.l-page, .b-modal) input:focus,
   :is(.l-page, .b-modal) textarea:focus,
   :is(.l-page, .b-modal) select:focus { border-color: var(--fs-water) !important; }
+  /* У полей ввода рамка фокуса — внутри поля, а не снаружи с отступом: на телефоне поля стоят вплотную
+     к краю обрезающей области, и наружная рамка срезалась слева (у широкого «Комментария» — и справа) */
+  :is(.l-page, .b-modal) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]), textarea, select):not(.b-shiki_editor-v2 *):focus-visible {
+    outline: none !important;
+    border-color: var(--fs-water) !important;
+    box-shadow: inset 0 0 0 1px var(--fs-water) !important;
+  }
   input[type="checkbox"],
   input[type="radio"] { accent-color: var(--fs-wood-deep); }
   :is(.l-page, .b-modal) select option { background: var(--fs-raised); color: var(--fs-text); }
@@ -1732,6 +1739,23 @@
 }
 
 
+/* Пока сайт сохраняет (статус, эпизоды и т. п.), он накрывает блок белой плашкой 75% с прямыми углами (.b-ajax).
+   Теперь это серебряная дымка страницы со скруглёнными углами; значок загрузки сайта остаётся */
+@media {
+  .b-ajax::before {
+    background: color-mix(in srgb, var(--fs-page) 70%, transparent) !important;
+    border-radius: var(--fs-r);
+  }
+
+  /* Иконки у постера: общее правило подсказок (.b-tooltipped) красило их в цвет текста с !important,
+     и сайт не мог показать ни наведение, ни «уже в избранном» (на компьютере звезда не менялась вовсе) */
+  .l-page .b-subposter-actions .b-subposter-action { color: var(--fs-text-2) !important; }
+  .l-page .b-subposter-actions .b-subposter-action.fav-remove { color: var(--fs-earth) !important; }
+  @media (hover: hover) {
+    .l-page .b-subposter-actions .b-subposter-action:hover { color: var(--fs-link-hover) !important; }
+  }
+}
+
 /* ================================================================
    14. ТЕЛЕФОН И ПЛАНШЕТ (до 1023px)
    ================================================================ */
@@ -1883,8 +1907,6 @@
     line-height: 1 !important;
   }
   .l-page .b-subposter-actions .b-subposter-action:active { color: var(--fs-link-hover) !important; }
-  /* Уже в избранном — янтарная звезда */
-  .l-page .b-subposter-actions .b-subposter-action.fav-remove { color: var(--fs-earth) !important; }
 
   /* Кнопка ≡ в шапке: подсветка не обрезается краем экрана */
   .l-top_menu-v2 > .menu-icon.trigger { margin-left: 4px !important; }
