@@ -1,6 +1,6 @@
 /* ================================================================
    «Серебряный путь» (銀道) — стиль для Шикимори, написан с нуля
-   Версия 3.19 · палитра по постеру «Противостояния святого» (Xian Ni):
+   Версия 3.20 · палитра по постеру «Противостояния святого» (Xian Ni):
    страница — светлое серебро, как волосы героя;
    вокруг — ночь с тонким лайн-артом: круги ци, алые ленты, янтарная нить;
    янтарь и нефрит — акценты.
@@ -706,6 +706,7 @@
   .l-page picture img,                 /* постеры в «Истории» и прочие картинки в <picture> */
   .l-page .cc-friends .avatar img,     /* друзья в профиле */
   .l-page .b-user .avatar img,
+  .l-page .b-user .image-name img,     /* список «Пользователи» */
   .l-page .b-achievement,              /* достижения в профиле: рамка .border и подпись тоже */
   .l-page .b-achievement .c-image,
   .l-page .b-achievement .inner,
@@ -1306,7 +1307,10 @@
      Оставляем только свою мягкую тень */
   .tooltip-inner [class^="dropshadow"],
   .tooltip [class^="dropshadow"] { display: none !important; }
-  /* Стрелка: своя, остриё ровно напротив того, на что навели */
+  /* Стрелка: своя, остриё ровно напротив того, на что навели.
+     Сайт ставит рамку стрелки (22×26) по-разному: у ссылок в тексте, тегов, постеров, истории —
+     серединой напротив ссылки, у строк списка пользователя — верхом напротив середины строки.
+     Поэтому по умолчанию остриё в середине рамки (top 7px: центр ромба на 13px), в списках — у верха */
   .tooltip-arrow {
     background: none !important;
     filter: none !important;
@@ -1315,7 +1319,7 @@
   .tooltip-arrow::before {
     content: "";
     position: absolute;
-    top: -5px;
+    top: 7px;
     right: -7px;
     width: 12px;
     height: 12px;
@@ -1332,6 +1336,7 @@
     border-top: 1px solid var(--fs-border);
     border-right: 1px solid var(--fs-border);
   }
+  body.p-user_rates .tooltip-arrow::before { top: -5px; }
   .tooltip-inner .close,
   .clearfix > .close {
     background: var(--fs-surface) !important;
@@ -1442,10 +1447,16 @@
   .player-settings.is-collapsed .player-settings-toggle::before { transform: rotate(-90deg); }
   .player-settings-toggle:hover::before { color: var(--fs-link-hover); }
 
-  /* Карточка тайтла в подсказке: «Добавить в список» сразу под постером */
+  /* Карточка тайтла в подсказке: «Добавить в список» сразу под постером.
+     Постер и кнопка одной ширины — 184px: столько нужно, чтобы «Добавить в список» влезло целиком
+     (у сайта кнопка не уже 170px, а постер 160 — кнопка торчала). Картинка 2x (320px), растяжение без мыла.
+     Окно шире на те же 24px, чтобы колонка сведений не сузилась */
+  .tooltip:not(.tooltip-wide) > .tooltip-inner:has(.b-catalog_entry-tooltip > .entry-tooltip_container > .image-link):has(.b-user_rate) {
+    width: 504px !important;
+  }
   .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link):has(.b-user_rate) {
     display: grid !important;
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: 184px minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     column-gap: 20px;
   }
@@ -1468,7 +1479,25 @@
     align-self: start;
     margin-top: 10px !important;
   }
-  .tooltip-inner .b-catalog_entry-tooltip .b-user_rate .b-add_to_list { width: 100% !important; }
+  /* Высота постера занята сразу. Сайт ставит окно по месту, когда сведения пришли, а картинка ещё грузится
+     (высота 0); догрузившись, она удлиняла окно вниз — у коротких карточек оно уходило за край экрана.
+     auto: после загрузки — пропорции самой картинки */
+  .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link):has(.b-user_rate) .image-link img {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: auto 225 / 318;
+  }
+  .tooltip-inner .b-catalog_entry-tooltip .b-user_rate .b-add_to_list {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  /* От постера до кнопки — 10px: у кнопки свой отступ сверху 10px, он складывался с отступом обёртки */
+  .tooltip-inner .b-catalog_entry-tooltip:has(> .entry-tooltip_container > .image-link) > div > .b-user_rate .b-add_to_list {
+    margin-top: 0 !important;
+  }
 
   /* Карточка тайтла внутри новостей и почты: одна плашка, постер и сведения внутри.
      Ширина — по содержимому: сведения не растягиваются на всю строку */
